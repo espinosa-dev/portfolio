@@ -46,3 +46,9 @@
 .race-list li{display:grid;gap:.45rem;align-content:start;padding:1.05rem 1.3rem;background:#edf3fa;border:1px solid #bbc9df}
 .race-list li .mono{font-size:.69rem;color:#315381}
 @media(max-width:620px){.race-list{grid-template-columns:1fr}}
+.race-group-title{margin:1.75rem 0 .65rem;font-size:1.1rem;letter-spacing:-.02em}
+.race-group-title+.race-list{margin-top:0}
+.race-list--upcoming li{background:transparent}
+.race-stats{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;margin:.2rem 0 0}
+.race-stats dt{font-size:.72rem;color:#315381}
+.race-stats dd{margin:0;font-size:.95rem;font-weight:700;font-variant-numeric:tabular-nums}
