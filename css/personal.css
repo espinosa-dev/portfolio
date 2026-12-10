@@ -52,3 +52,12 @@
 .race-stats{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;margin:.2rem 0 0}
 .race-stats dt{font-size:.72rem;color:#315381}
 .race-stats dd{margin:0;font-size:.95rem;font-weight:700;font-variant-numeric:tabular-nums}
+
+.personal-goals{background:#edf3fa;border-bottom:1px solid #bbc9df}
+.personal-goals h2{margin:.25rem 0 1.35rem;font-family:var(--face);font-size:clamp(2.4rem,7vw,6.25rem);line-height:.96;font-weight:var(--display-weight);letter-spacing:var(--display-tracking)}
+.personal-goals h2 span{color:var(--accent)}
+.goal-list{list-style:decimal-leading-zero;margin:0;padding-inline-start:2.6rem;max-width:49rem;border-top:1px solid #bbc9df}
+.goal-list li{padding:.95rem .25rem .95rem .5rem;border-bottom:1px solid #bbc9df}
+.goal-list li::marker{font:700 .8rem var(--mono);color:#315381}
+.goal-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1rem}
+.goal-target{background:#dce7f1;color:#214683;padding:.3rem .6rem;font-size:.73rem;letter-spacing:.04em}
