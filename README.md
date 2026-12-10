@@ -1,57 +1,40 @@
 # Portfolio de Álvaro Espinosa
 
-Este es mi portafolio personal, diseñado y desarrollado para mostrar mis proyectos, habilidades y experiencia como desarrollador web y estudiante de DAM.
+Portfolio estático en español, con proyectos seleccionados, fichas individuales, trayectoria laboral, formación e idiomas, certificaciones y habilidades.
 
-## 🚀 Características
+## Ejecutar en local
 
-- **Diseño Premium & Responsive**: Interfaz moderna con tema oscuro, efectos de glassmorphism y adaptabilidad total a dispositivos móviles.
-- **Secciones Dinámicas**:
-  - **Proyectos Manuales**: Sistema flexible mediante un array JSON en `js/main.js` para gestionar fácilmente los proyectos mostrados.
-  - **Timeline de Experiencia**: Visualización clara y estructurada de mi trayectoria laboral y académica.
-  - **Skills Clasificadas**: Separación entre Hard Skills y Soft Skills con etiquetas estilizadas.
-- **Funcionalidades Interactivas**:
-  - **Contacto Inteligente**: Botón que abre tu gestor de correo y, **automáticamente**, copia la dirección al portapapeles.
-  - **Smooth Scroll**: Navegación fluida entre secciones.
-- **Internacionalización**: Todo el contenido está redactado en Español.
+Abre una terminal en esta carpeta y ejecuta:
 
-## 🛠️ Tecnologías Utilizadas
+```powershell
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-- **HTML5 Semántico**: Estructura limpia y accesible.
-- **CSS3 Moderno**: Uso extensivo de variables CSS (`:root`), Flexbox, CSS Grid y media queries para el diseño responsive.
-- **JavaScript (Vanilla)**: Lógica para el menú móvil, renderizado dinámico de proyectos y utilidades del portapapeles.
-- **Iconografía**: [Font Awesome](https://fontawesome.com/) 6.4.0.
-- **Tipografía**: [Google Fonts](https://fonts.google.com/) (Familia 'Outfit').
+Después entra en `http://127.0.0.1:8000/`. No necesita instalación de paquetes ni compilación. Si GSAP no está disponible o el navegador solicita movimiento reducido, el contenido y los controles siguen siendo utilizables.
 
-## 📂 Personalización
+## Archivos principales
 
-El proyecto está diseñado para ser fácilmente editable:
+| Ruta | Función |
+| --- | --- |
+| `index.html` | Portada y contenido de perfil |
+| `css/portfolio.css` | Estilos de la portada, diseño adaptable y carrusel |
+| `js/portfolio.js` | GSAP/ScrollTrigger, frase rotativa, filtro de habilidades y terminal simulada |
+| `css/home-refresh.css` | Paleta de secciones, retrato y detalles de portada |
+| `js/cert-carousel.js` y `css/cert-carousel.css` | Interacción 3D del carrusel de Formación |
+| `conoceme.html` | Perfil personal |
+| `js/radio.js` y `assets/radio/` | Lista secuencial de pistas y audio demo original |
+| `js/navidad.js` | Saludo navideño y nieve bajo demanda |
+| `proyectos/` | Fichas individuales de los proyectos |
+| `assets/proyectos/` | Portadas y material de los proyectos |
+| `assests/` | Imágenes originales de certificados y otros recursos de la versión anterior |
 
-1.  **Añadir Proyectos**:
-    Abre `js/main.js` y añade un objeto al array `projects`:
+En la terminal del portfolio, `help` lista los comandos; `projects` muestra los identificadores, `open <id>` desplaza a una tarjeta y `ficha <id>` abre la página de ese proyecto. El carrusel funciona con botones, flechas del teclado y arrastre con ratón o dedo; permite seleccionar cualquier certificado sin reproducción automática.
 
-    ```javascript
-    {
-        title: "Nuevo Proyecto",
-        description: "Descripción...",
-        tags: ["Tecnología 1", "Tecnología 2"],
-        repoLink: "URL Repositorio",
-        demoLink: "URL Demo (Opcional)",
-        language: "Lenguaje Principal"
-    }
-    ```
+## Radio
 
-2.  **Editar Perfil**:
-    Modifica `index.html` para actualizar textos, enlaces de redes sociales o añadir nuevas tarjetas de experiencia.
+La radio arranca en silencio; el botón de sonido inicia la reproducción por petición del navegador. La siguiente pista entra automáticamente y no hay botón de salto. Para usar música propia o autorizada, coloca los archivos en `assets/radio/` y edita los títulos y rutas del arreglo `tracks` en `js/radio.js`. Las pistas incluidas están marcadas como demo.
 
-3.  **Estilos**:
-    Los colores y fuentes principales están definidos en `:root` al inicio de `css/style.css`.
+## Contacto
 
-## 📬 Contacto
-
-- **Email**: alvaroespinosamontesinos@gmail.com
-- **LinkedIn**: [Álvaro Espinosa](https://www.linkedin.com/in/%C3%A1lvaro-espinosa-b84555316/)
-- **GitHub**: [espinosa-dev](https://github.com/espinosa-dev)
-
----
-
-Álvaro Espinosa. Creado con pasión por el código.
+- [LinkedIn](https://www.linkedin.com/in/alvaroespinosamontesinos/)
+- [GitHub](https://github.com/espinosa-dev)

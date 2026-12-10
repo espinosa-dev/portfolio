@@ -1,0 +1,4 @@
+.cert-carousel.carousel-ready .cert-grid{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+.cert-carousel.carousel-ready .cert-grid.is-dragging,
+.cert-carousel.carousel-ready .cert-grid.is-dragging a{cursor:grabbing}
+.cert-carousel.carousel-ready .cert-grid .certificate-image img{-webkit-user-drag:none}

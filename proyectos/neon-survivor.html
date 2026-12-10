@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Supervivencia espacial en pixel art: resiste oleadas, cruza rupturas y mejora tu nave entre partidas.">
+<title>NEON SURVIVOR · Álvaro Espinosa</title><link rel="icon" href="../assests/logo.png"><link rel="stylesheet" href="proyectos.css"></head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="project-top"><div class="wrap top-inner"><a class="brand" href="../index.html" aria-label="Álvaro Espinosa, inicio"><span>AE</span> Álvaro Espinosa</a><a href="../index.html#proyectos" class="back"><span aria-hidden="true">↖</span> Todos los proyectos</a></div></header>
+<main id="main" class="wrap">
+<div class="breadcrumb"><a href="../index.html#proyectos">Portfolio / Proyectos</a><span aria-hidden="true"> / </span><span>NEON SURVIVOR</span></div>
+<section class="project-hero">
+<div class="hero-copy"><p class="kicker"><span>01 / 05</span> Arcade web · Cooperativo</p>
+<h1>NEON SURVIVOR</h1><p class="lede">Supervivencia espacial en pixel art: resiste oleadas, cruza rupturas y mejora tu nave entre partidas.</p>
+<ul class="tags" aria-label="Tecnologías y herramientas"><li>JavaScript</li><li>Canvas 2D</li><li>Node.js</li><li>Supabase</li><li>Vercel</li></ul>
+<div class="actions"><a href="https://neon-survivor-beta.vercel.app/" class="button primary">Jugar a NEON SURVIVOR <span aria-hidden="true">↗</span></a><a href="https://github.com/espinosa-dev/neon-survivor" class="button">Código en GitHub <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="hero-figure"><img width="1440" height="900" src="../assets/proyectos/neon-survivor-cover.svg" alt="Vista de NEON SURVIVOR"><figcaption>Vista del proyecto <span>NEON SURVIVOR</span></figcaption></figure>
+</section>
+<div class="project-body">
+<nav class="section-nav" aria-label="En esta ficha"><a href="#descripcion">Descripción</a><a href="#uso">Cómo usar</a><a href="#capturas">Capturas</a><a href="#arquitectura">Cómo está hecho</a><a href="#enlaces">Enlaces</a></nav>
+<div class="project-content">
+<section id="descripcion" class="chapter"><div><p class="eyebrow">01 / Contexto</p><h2>De qué va</h2></div><div class="chapter-copy"><p>Un arcade de supervivencia con disparo automático. La dificultad sube mientras exploras un mapa sin bordes y esquivas meteoritos y planetas. Si atraviesas una ruptura espacial, puedes derrotar a un jefe y elegir un poder antes de volver a la partida.</p><p>Puedes jugar en solitario, compartir teclado o crear una sala para dos. Entre partidas, el hangar reúne la tienda, las misiones, la taquilla y las clasificaciones por tiempo y por puntuación.</p></div></section>
+<section id="uso" class="chapter"><div><p class="eyebrow">02 / Primeros pasos</p><h2>Cómo probarlo</h2></div><div class="chapter-copy"><ol><li>Abre la versión web. Pulsa «Jugar en solitario» para probar sin cuenta; usa WASD o las flechas, Espacio para el impulso y X para la Nova.</li><li>Para jugar por Internet, crea un usuario en el menú, elige Cooperativo en red → Internet y comparte el código de sala. Para una LAN, ejecuta el servidor y usa la dirección que aparece en la consola.</li></ol><pre><code># Node.js 22 o superior
+npm ci
+npm run build
+npm start</code></pre></div></section>
+<section id="capturas" class="chapter gallery-chapter"><div><p class="eyebrow">03 / Pantallas</p><h2>Así se ve</h2></div><div class="gallery"><figure><a href="../assets/proyectos/neon-hangar.jpg" aria-label="Abrir imagen completa: Hangar y selección del modo de juego. Captura de la versión web."><img src="../assets/proyectos/neon-hangar.jpg" alt="Hangar y selección del modo de juego. Captura de la versión web." loading="lazy"></a><figcaption>Hangar y selección del modo de juego. Captura de la versión web.</figcaption></figure><figure><a href="../assets/proyectos/neon-partida.jpg" aria-label="Abrir imagen completa: Partida en el mapa espacial. Captura de la versión web."><img src="../assets/proyectos/neon-partida.jpg" alt="Partida en el mapa espacial. Captura de la versión web." loading="lazy"></a><figcaption>Partida en el mapa espacial. Captura de la versión web.</figcaption></figure></div></section>
+<section id="arquitectura" class="chapter"><div><p class="eyebrow">04 / Implementación</p><h2>Cómo está hecho</h2></div><div class="architecture">
+<article><p class="eyebrow">01</p><h3>Bucle y mundo</h3><p><code>public/game/game.js</code> controla entrada, actualización por fotograma y dibujado en Canvas 2D. La posición del jugador decide qué sectores del mapa se dibujan; el motor resuelve obstáculos, proyectiles orbitales y el acceso temporal a la arena del agujero negro. <code>pixel-art.js</code> contiene las rutinas visuales.</p></article>
+<article><p class="eyebrow">02</p><h3>Dos transportes</h3><p><code>public/online/lan.js</code> habla con <code>server/lan.cjs</code> en modo LAN. <code>public/online/cloud.js</code> usa canales de Supabase Realtime en la versión publicada. El anfitrión simula el estado y los clientes remotos transmiten controles y reciben actualizaciones.</p></article>
+<article><p class="eyebrow">03</p><h3>Progreso y configuración</h3><p><code>public/ui/hangar.js</code> organiza perfil, misiones, tienda, taquilla y clasificación. <code>api/config.js</code> sirve valores públicos de configuración en Vercel. Las migraciones en <code>supabase/migrations/</code> definen el esquema y el acceso mediante nombre de usuario.</p></article>
+<article><p class="eyebrow">04</p><h3>Archivos y pruebas</h3><p><code>scripts/build.cjs</code> prepara <code>dist/</code>; <code>tests/</code> incluye lógica de juego, cuenta y taquilla, prueba de navegador y comprobaciones SQL. El <code>README.md</code>, <code>TESTING.md</code> y <code>docs/USUARIOS_Y_SOPORTE.md</code> explican instalación, verificación y recuperación manual.</p></article>
+</div></section>
+<section id="enlaces" class="chapter"><div><p class="eyebrow">05 / Recursos</p><h2>Enlaces</h2></div><div class="chapter-copy"><ul class="resource-list"><li><a href="https://neon-survivor-beta.vercel.app/">Jugar a NEON SURVIVOR</a></li><li><a href="https://github.com/espinosa-dev/neon-survivor">Repositorio, README y código fuente</a></li></ul></div></section>
+<section class="next-projects"><p class="eyebrow">Más del portfolio</p><h2>Otros proyectos</h2><div class="related">
+<a href="microjuegos-ods.html"><img width="1440" height="900" src="../assets/proyectos/microjuegos-ods-cover.svg" alt="" loading="lazy"><div><small>Proyecto DAM · Microjuegos educativos</small><b>MICROODS</b><span aria-hidden="true">↗</span></div></a>
+<a href="ryo.html"><img width="1440" height="900" src="../assets/proyectos/ryo-cover.svg" alt="" loading="lazy"><div><small>Mesa de incidencias · MVP local</small><b>RYO</b><span aria-hidden="true">↗</span></div></a>
+<a href="yourtool.html"><span class="project-ribbon">En desarrollo</span><img width="1440" height="900" src="../assets/proyectos/yourtool-cover.svg" alt="" loading="lazy"><div><small>Proyecto DAM · App móvil</small><b>YourTool</b><span aria-hidden="true">↗</span></div></a>
+<a href="arbol-navidad.html"><img width="1440" height="900" src="../assets/proyectos/arbol-navidad-cover.svg" alt="" loading="lazy"><div><small>Proyecto festivo · Java y web</small><b>Árbol de Navidad</b><span aria-hidden="true">↗</span></div></a>
+</div></section>
+</div></div>
+</main><footer class="project-footer wrap"><a href="../index.html">Álvaro Espinosa</a><a href="../index.html#proyectos">Volver a proyectos ↑</a></footer>
+</body></html>

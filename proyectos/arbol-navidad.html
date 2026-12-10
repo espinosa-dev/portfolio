@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Del árbol de Navidad en la consola Java a una pequeña experiencia web con nieve.">
+<title>Árbol de Navidad · Álvaro Espinosa</title><link rel="icon" href="../assests/logo.png"><link rel="stylesheet" href="proyectos.css"><script src="../js/navidad.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="project-top"><div class="wrap top-inner"><a class="brand" href="../index.html" aria-label="Álvaro Espinosa, inicio"><span>AE</span> Álvaro Espinosa</a><a href="../index.html#proyectos" class="back"><span aria-hidden="true">←</span> Todos los proyectos</a></div></header>
+<main id="main" class="wrap">
+<div class="breadcrumb"><a href="../index.html#proyectos">Portfolio / Proyectos</a><span aria-hidden="true"> / </span><span>Árbol de Navidad</span></div>
+<section class="project-hero">
+<div class="hero-copy"><p class="kicker"><span>05 / 05</span> Proyecto festivo · Java y web</p>
+<h1>Árbol de Navidad</h1><p class="lede">Un experimento de consola que dibuja un árbol con caracteres, luces y regalos. Esta ficha trae una pequeña adaptación para la web.</p>
+<ul class="tags" aria-label="Tecnologías y herramientas"><li>Java 22</li><li>ANSI</li><li>Windows Batch</li><li>HTML / CSS</li><li>JavaScript</li></ul>
+<div class="actions"><a href="#demo" class="button primary">Probar el árbol <span aria-hidden="true">↓</span></a><a href="https://github.com/espinosa-dev/ArbolNavidad" class="button">Código en GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure class="hero-figure"><img width="1440" height="900" src="../assets/proyectos/arbol-navidad-cover.svg" alt="Ilustración de un árbol navideño luminoso dentro de una terminal azul"><figcaption>Portada del portfolio <span>JAVA → WEB</span></figcaption></figure>
+</section>
+<div class="project-body">
+<nav class="section-nav" aria-label="En esta ficha"><a href="#descripcion">Descripción</a><a href="#uso">Cómo usar</a><a href="#demo">Demo interactiva</a><a href="#capturas">Capturas</a><a href="#arquitectura">Cómo está hecho</a><a href="#enlaces">Enlaces</a></nav>
+<div class="project-content">
+<section id="descripcion" class="chapter"><div><p class="eyebrow">01 / Contexto</p><h2>De la terminal a la web</h2></div><div class="chapter-copy"><p>El original es un ejercicio de dibujo en terminal. En vez de imágenes, construye formas con caracteres y juega con el color para decorar el árbol. Tiene una variante animada y una primera adaptación web en su propio repositorio.</p><p>La nieve interactiva de esta página es una adaptación nueva para el portfolio.</p></div></section>
+<section id="uso" class="chapter"><div><p class="eyebrow">02 / Primeros pasos</p><h2>Cómo probarlo</h2></div><div class="chapter-copy"><p>En el navegador, abre la demo y toca el árbol. Para ejecutar la versión Java original, clona su repositorio y utiliza un JDK 22:</p><pre><code>git clone https://github.com/espinosa-dev/ArbolNavidad.git
+cd ArbolNavidad
+javac -encoding UTF-8 -d out src/settings/Colours.java src/ArbolNavidad.java
+java -cp out ArbolNavidad</code></pre></div></section>
+<section id="demo" class="chapter"><div><p class="eyebrow">03 / Experiencia web</p><h2>Que nieve</h2></div><div class="tree-demo"><button type="button" class="tree-trigger" data-navidad aria-label="Tocar el árbol para que nieve"><svg viewBox="0 0 170 185" width="170" height="185" aria-hidden="true" focusable="false"><rect x="76" y="146" width="18" height="26" rx="3" fill="#df9e73"/><path d="M85 33 47 89h15l-29 31h19l-34 34q67 20 134 0l-34-34h19l-29-31h15Z" fill="#83d8ab" stroke="#cfefd2" stroke-width="2"/><path d="M55 91q36 16 65 0m-78 35q43 19 88 0m-104 27q58 23 119 0" fill="none" stroke="#ffe0a2" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><path d="m85 14 4 9 10 1.5-7 6.5 2 10-9-5-9 5 2-10-7-6.5 10-1.5Z" fill="#ffe0a2"/></svg><span>Toca el árbol <span aria-hidden="true">✦</span></span></button></div></section>
+<section id="capturas" class="chapter gallery-chapter"><div><p class="eyebrow">04 / Pantallas</p><h2>En la consola</h2></div><div class="gallery"><figure><a href="../assets/proyectos/arbol-navidad-consola.png"><img src="../assets/proyectos/arbol-navidad-consola.png" alt="Salida del programa Java con un árbol de Navidad dibujado en la consola" loading="lazy"></a><figcaption>Captura original del README de ArbolNavidad.</figcaption></figure></div></section>
+<section id="arquitectura" class="chapter"><div><p class="eyebrow">05 / Implementación</p><h2>Cómo está hecho</h2></div><div class="architecture">
+<article><p class="eyebrow">01</p><h3>Original de consola</h3><p><code>src/ArbolNavidad.java</code> lee opciones de la consola y compone árbol y adornos carácter a carácter con bucles y códigos ANSI. En <code>src/Animated.java</code> el render se repite en un bucle temporizado; <code>src/settings/Colours.java</code> agrupa los colores. <code>app.bat</code> complementa el flujo en Windows.</p></article>
+<article><p class="eyebrow">02</p><h3>Primer traslado a la web</h3><p><code>ArbolNavidadWeb/index.html</code> estructura estrella, capas y tronco; <code>css/style.css</code> dibuja esos elementos con CSS. Ese repositorio se conserva por separado de la demo de este portfolio.</p></article>
+<article><p class="eyebrow">03</p><h3>Adaptación del portfolio</h3><p><code>proyectos/arbol-navidad.html</code> monta una demo de navegador con una portada SVG en <code>assets/proyectos/</code>. <code>js/navidad.js</code> escucha los botones del árbol, crea copos temporales y los retira automáticamente. El saludo usa una región de estado; con movimiento reducido solo se muestra el mensaje.</p></article>
+<article><p class="eyebrow">04</p><h3>Documentación y uso</h3><p>Los dos repositorios incluyen <code>README.md</code>; el original explica cómo compilar con Java y muestra la salida esperada. La adaptación no tiene dependencias ni instalación: basta con abrir esta ficha desde el portfolio.</p></article>
+</div></section>
+<section id="enlaces" class="chapter"><div><p class="eyebrow">06 / Recursos</p><h2>Enlaces</h2></div><div class="chapter-copy"><ul class="resource-list"><li><a href="https://github.com/espinosa-dev/ArbolNavidad">Original en Java: repositorio e instrucciones</a></li><li><a href="https://github.com/espinosa-dev/ArbolNavidadWeb">Código de la primera versión web</a></li></ul></div></section>
+<section class="next-projects"><p class="eyebrow">Más del portfolio</p><h2>Otros proyectos</h2><div class="related">
+<a href="neon-survivor.html"><img width="1440" height="900" src="../assets/proyectos/neon-survivor-cover.svg" alt="" loading="lazy"><div><small>Arcade web · Cooperativo</small><b>NEON SURVIVOR</b><span aria-hidden="true">↗</span></div></a>
+<a href="microjuegos-ods.html"><img width="1440" height="900" src="../assets/proyectos/microjuegos-ods-cover.svg" alt="" loading="lazy"><div><small>Proyecto DAM · Microjuegos educativos</small><b>MICROODS</b><span aria-hidden="true">↗</span></div></a>
+<a href="ryo.html"><img width="1440" height="900" src="../assets/proyectos/ryo-cover.svg" alt="" loading="lazy"><div><small>Mesa de incidencias · MVP local</small><b>RYO</b><span aria-hidden="true">↗</span></div></a>
+<a href="yourtool.html"><span class="project-ribbon">En desarrollo</span><img width="1440" height="900" src="../assets/proyectos/yourtool-cover.svg" alt="" loading="lazy"><div><small>Proyecto DAM · App móvil</small><b>YourTool</b><span aria-hidden="true">↗</span></div></a>
+</div></section>
+</div></div>
+</main><footer class="project-footer wrap"><a href="../index.html">Álvaro Espinosa</a><a href="../index.html#proyectos">Volver a proyectos ↑</a></footer>
+</body></html>

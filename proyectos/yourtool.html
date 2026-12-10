@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Una app de alquiler entre personas para encontrar y reservar objetos que solo necesitas por un tiempo.">
+<title>YourTool · Álvaro Espinosa</title><link rel="icon" href="../assests/logo.png"><link rel="stylesheet" href="proyectos.css"></head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="project-top"><div class="wrap top-inner"><a class="brand" href="../index.html" aria-label="Álvaro Espinosa, inicio"><span>AE</span> Álvaro Espinosa</a><a href="../index.html#proyectos" class="back"><span aria-hidden="true">↖</span> Todos los proyectos</a></div></header>
+<main id="main" class="wrap">
+<div class="breadcrumb"><a href="../index.html#proyectos">Portfolio / Proyectos</a><span aria-hidden="true"> / </span><span>YourTool</span></div>
+<section class="project-hero">
+<div class="hero-copy"><p class="kicker"><span>04 / 05</span> Proyecto DAM · App móvil en desarrollo</p>
+<h1>YourTool</h1><p class="lede">Una app de alquiler entre personas para encontrar y reservar objetos que solo necesitas por un tiempo.</p>
+<ul class="tags" aria-label="Tecnologías y herramientas"><li>Flutter</li><li>Dart</li><li>FlutterFlow</li><li>Firebase</li></ul>
+<div class="actions"><a href="#capturas" class="button primary">Ver referencias <span aria-hidden="true">↓</span></a></div>
+<p class="project-note">Repositorio privado · Sin demo pública</p></div>
+<figure class="hero-figure"><span class="project-ribbon">En desarrollo</span><img width="1440" height="900" src="../assets/proyectos/yourtool-cover.svg" alt="Composición con las referencias de bienvenida y producto de YourTool"><figcaption>Referencias de diseño del proyecto <span>YourTool</span></figcaption></figure>
+</section>
+<div class="project-body">
+<nav class="section-nav" aria-label="En esta ficha"><a href="#descripcion">Descripción</a><a href="#uso">Cómo usar</a><a href="#capturas">Referencias</a><a href="#arquitectura">Cómo está hecho</a><a href="#enlaces">Enlaces</a></nav>
+<div class="project-content">
+<section id="descripcion" class="chapter"><div><p class="eyebrow">01 / Contexto</p><h2>De qué va</h2></div><div class="chapter-copy"><p>YourTool nace para evitar comprar algo que solo necesitas una vez: una herramienta, una cámara o material de camping. La app organiza el descubrimiento por categorías y plantea un flujo de detalle, reserva y seguimiento.</p><p>El proyecto incluye pantallas para publicar objetos, perfiles, favoritos y conversaciones. Las imágenes de abajo son referencias del proyecto: no son capturas de una demo pública.</p></div></section>
+<section id="uso" class="chapter"><div><p class="eyebrow">02 / Primeros pasos</p><h2>Cómo funciona</h2></div><div class="chapter-copy"><ol><li>El flujo previsto consiste en elegir una categoría, revisar la disponibilidad en la ficha y solicitar una reserva. El proveedor puede revisar las solicitudes desde su espacio.</li><li>El código pertenece al equipo y no hay enlace de instalación pública. Para ejecutar la copia del equipo se necesita acceso al repositorio y su configuración de Firebase.</li></ol></div></section>
+<section id="capturas" class="chapter gallery-chapter"><div><p class="eyebrow">03 / Pantallas</p><h2>Referencias del proyecto</h2></div><div class="gallery phones"><figure><a href="../assets/proyectos/yourtool-bienvenida.png" aria-label="Abrir imagen completa: Referencia gráfica original del proyecto: bienvenida."><img src="../assets/proyectos/yourtool-bienvenida.png" alt="Referencia gráfica original del proyecto: bienvenida." loading="lazy"></a><figcaption>Referencia gráfica original del proyecto: bienvenida.</figcaption></figure><figure><a href="../assets/proyectos/yourtool-producto.png" aria-label="Abrir imagen completa: Referencia gráfica original del proyecto: ficha de producto."><img src="../assets/proyectos/yourtool-producto.png" alt="Referencia gráfica original del proyecto: ficha de producto." loading="lazy"></a><figcaption>Referencia gráfica original del proyecto: ficha de producto.</figcaption></figure><figure><a href="../assets/proyectos/yourtool-perfil.png" aria-label="Abrir imagen completa: Referencia gráfica original del proyecto: perfil."><img src="../assets/proyectos/yourtool-perfil.png" alt="Referencia gráfica original del proyecto: perfil." loading="lazy"></a><figcaption>Referencia gráfica original del proyecto: perfil.</figcaption></figure></div></section>
+<section id="arquitectura" class="chapter"><div><p class="eyebrow">04 / Implementación</p><h2>Cómo está hecho</h2></div><div class="architecture">
+<article><p class="eyebrow">01</p><h3>Inicialización y navegación</h3><p><code>lib/main.dart</code> inicializa Firebase y restaura <code>FFAppState</code> antes de montar Flutter. Las rutas usan GoRouter y el estado de autenticación; <code>lib/navigation/</code> contiene la barra compartida.</p></article>
+<article><p class="eyebrow">02</p><h3>Flujos por funcionalidad</h3><p><code>lib/home/</code> organiza el catálogo. <code>lib/product_rental/</code> separa detalle, galería y acciones; <code>lib/product_publish_review/</code> y <code>lib/provider_reservation_page/</code> cubren revisión de publicaciones y solicitudes. Mensajes y favoritos tienen sus propios módulos.</p></article>
+<article><p class="eyebrow">03</p><h3>Datos y despliegue</h3><p><code>lib/auth/firebase_auth/</code> y <code>lib/backend/</code> encapsulan autenticación y datos. <code>firebase/</code> contiene reglas de Firestore y Storage, índices y funciones. <code>pubspec.yaml</code> declara las dependencias, recursos y configuración Flutter. Los entornos privados no se incluyen en el portfolio.</p></article>
+<article><p class="eyebrow">04</p><h3>Pruebas del equipo</h3><p><code>test/</code> contiene pruebas de widgets y flujos (catálogo, formularios, alquiler, publicación y chat). El repositorio privado incluye <code>README.md</code> y <code>guion-test-yourtool.md</code> para arranque y pruebas. Las referencias de esta ficha son de diseño; no prometen que todos los flujos estén listos para público.</p></article>
+</div></section>
+<section id="enlaces" class="chapter"><div><p class="eyebrow">05 / Recursos</p><h2>Enlaces</h2></div><div class="chapter-copy"><ul class="resource-list"><li>Sin descarga pública; repositorio del equipo privado.</li></ul></div></section>
+<section class="next-projects"><p class="eyebrow">Más del portfolio</p><h2>Otros proyectos</h2><div class="related">
+<a href="neon-survivor.html"><img width="1440" height="900" src="../assets/proyectos/neon-survivor-cover.svg" alt="" loading="lazy"><div><small>Arcade web · Cooperativo</small><b>NEON SURVIVOR</b><span aria-hidden="true">↗</span></div></a>
+<a href="microjuegos-ods.html"><img width="1440" height="900" src="../assets/proyectos/microjuegos-ods-cover.svg" alt="" loading="lazy"><div><small>Proyecto DAM · Microjuegos educativos</small><b>MICROODS</b><span aria-hidden="true">↗</span></div></a>
+<a href="ryo.html"><img width="1440" height="900" src="../assets/proyectos/ryo-cover.svg" alt="" loading="lazy"><div><small>Mesa de incidencias · MVP local</small><b>RYO</b><span aria-hidden="true">↗</span></div></a>
+<a href="arbol-navidad.html"><img width="1440" height="900" src="../assets/proyectos/arbol-navidad-cover.svg" alt="" loading="lazy"><div><small>Proyecto festivo · Java y web</small><b>Árbol de Navidad</b><span aria-hidden="true">↗</span></div></a>
+</div></section>
+</div></div>
+</main><footer class="project-footer wrap"><a href="../index.html">Álvaro Espinosa</a><a href="../index.html#proyectos">Volver a proyectos ↑</a></footer>
+</body></html>

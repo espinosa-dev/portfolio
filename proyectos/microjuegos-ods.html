@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Retos arcade de pocos segundos para aprender sobre los Objetivos de Desarrollo Sostenible jugando.">
+<title>MICROODS · Álvaro Espinosa</title><link rel="icon" href="../assests/logo.png"><link rel="stylesheet" href="proyectos.css"></head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="project-top"><div class="wrap top-inner"><a class="brand" href="../index.html" aria-label="Álvaro Espinosa, inicio"><span>AE</span> Álvaro Espinosa</a><a href="../index.html#proyectos" class="back"><span aria-hidden="true">↖</span> Todos los proyectos</a></div></header>
+<main id="main" class="wrap">
+<div class="breadcrumb"><a href="../index.html#proyectos">Portfolio / Proyectos</a><span aria-hidden="true"> / </span><span>MICROODS</span></div>
+<section class="project-hero">
+<div class="hero-copy"><p class="kicker"><span>02 / 05</span> Proyecto DAM · Microjuegos educativos</p>
+<h1>MICROODS</h1><p class="lede">Retos arcade de pocos segundos para aprender sobre los Objetivos de Desarrollo Sostenible jugando.</p>
+<ul class="tags" aria-label="Tecnologías y herramientas"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Firebase</li><li>GitHub Pages</li></ul>
+<div class="actions"><a href="https://espinosa-dev.github.io/MICROODS/" class="button primary">Abrir MICROODS <span aria-hidden="true">↗</span></a><a href="https://github.com/espinosa-dev/MICROODS" class="button">Código en GitHub <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="hero-figure"><img width="1440" height="900" src="../assets/proyectos/microjuegos-ods-cover.svg" alt="Vista de MICROODS"><figcaption>Vista del proyecto <span>MICROODS</span></figcaption></figure>
+</section>
+<div class="project-body">
+<nav class="section-nav" aria-label="En esta ficha"><a href="#descripcion">Descripción</a><a href="#uso">Cómo usar</a><a href="#capturas">Capturas</a><a href="#arquitectura">Cómo está hecho</a><a href="#enlaces">Enlaces</a></nav>
+<div class="project-content">
+<section id="descripcion" class="chapter"><div><p class="eyebrow">01 / Contexto</p><h2>De qué va</h2></div><div class="chapter-copy"><p>Proyecto intermodular de DAM: cada microjuego convierte un tema de los ODS en un reto concreto. La idea es explicar la mecánica con pocas instrucciones y dejar que el reto enseñe haciendo.</p><p>La portada reúne el documento de diseño y el catálogo. En una partida los retos cambian rápidamente; el marcador sirve para seguir el progreso y comparar resultados.</p></div></section>
+<section id="uso" class="chapter"><div><p class="eyebrow">02 / Primeros pasos</p><h2>Cómo probarlo</h2></div><div class="chapter-copy"><ol><li>Abre la web y pulsa «Juega ya». Lee la instrucción antes de cada reto: algunos dependen de la precisión y otros del tiempo.</li><li>Si vas a revisar el código en local, usa un servidor HTTP estático desde la raíz. La versión publicada es la opción más rápida para jugar; el marcador depende de la conexión.</li></ol><pre><code>git clone https://github.com/espinosa-dev/MICROODS.git
+cd MICROODS
+python -m http.server 8000</code></pre></div></section>
+<section id="capturas" class="chapter gallery-chapter"><div><p class="eyebrow">03 / Pantallas</p><h2>Así se ve</h2></div><div class="gallery"><figure><a href="../assets/proyectos/microods-portada.jpg" aria-label="Abrir imagen completa: Portada real de MICROODS en GitHub Pages."><img src="../assets/proyectos/microods-portada.jpg" alt="Portada real de MICROODS en GitHub Pages." loading="lazy"></a><figcaption>Portada real de MICROODS en GitHub Pages.</figcaption></figure></div></section>
+<section id="arquitectura" class="chapter"><div><p class="eyebrow">04 / Implementación</p><h2>Cómo está hecho</h2></div><div class="architecture">
+<article><p class="eyebrow">01</p><h3>Control de la partida</h3><p><code>pages/microgames/games.html</code> muestra el catálogo y <code>juego.html</code> aloja el reto. El módulo <code>js/game-manager.js</code> selecciona una clase de juego, controla las transiciones y coordina puntuación, vidas y secuencia.</p></article>
+<article><p class="eyebrow">02</p><h3>Módulos de retos</h3><p><code>js/microgames/base-game.js</code> reúne la lógica común; los retos puntuales están en módulos como <code>eco-run.js</code>, <code>recycle-sort.js</code> o <code>supply-drop.js</code>. <code>css/games.css</code> define sus estilos y <code>css/style.css</code> el resto del sitio.</p></article>
+<article><p class="eyebrow">03</p><h3>Marcador</h3><p><code>js/firebase.js</code> encapsula <code>saveScore</code> y <code>getLeaderboard</code> sobre la colección <code>leaderboard</code> de Firestore, que consulta <code>pages/marcador.html</code>. GitHub Pages sirve la web estática; Firestore proporciona la persistencia.</p></article>
+<article><p class="eyebrow">04</p><h3>Documentación</h3><p><code>README.md</code> explica el objetivo y la colaboración; <code>pages/docs/docs.html</code> agrupa fichas por reto en <code>pages/docs/microgames/</code>. <code>CREDITS.md</code> acredita los recursos. Para revisar el código en local se necesita HTTP porque el juego carga módulos ES.</p></article>
+</div></section>
+<section id="enlaces" class="chapter"><div><p class="eyebrow">05 / Recursos</p><h2>Enlaces</h2></div><div class="chapter-copy"><ul class="resource-list"><li><a href="https://espinosa-dev.github.io/MICROODS/">Abrir MICROODS</a></li><li><a href="https://github.com/espinosa-dev/MICROODS">Repositorio, README y código fuente</a></li></ul></div></section>
+<section class="next-projects"><p class="eyebrow">Más del portfolio</p><h2>Otros proyectos</h2><div class="related">
+<a href="neon-survivor.html"><img width="1440" height="900" src="../assets/proyectos/neon-survivor-cover.svg" alt="" loading="lazy"><div><small>Arcade web · Cooperativo</small><b>NEON SURVIVOR</b><span aria-hidden="true">↗</span></div></a>
+<a href="ryo.html"><img width="1440" height="900" src="../assets/proyectos/ryo-cover.svg" alt="" loading="lazy"><div><small>Mesa de incidencias · MVP local</small><b>RYO</b><span aria-hidden="true">↗</span></div></a>
+<a href="yourtool.html"><span class="project-ribbon">En desarrollo</span><img width="1440" height="900" src="../assets/proyectos/yourtool-cover.svg" alt="" loading="lazy"><div><small>Proyecto DAM · App móvil</small><b>YourTool</b><span aria-hidden="true">↗</span></div></a>
+<a href="arbol-navidad.html"><img width="1440" height="900" src="../assets/proyectos/arbol-navidad-cover.svg" alt="" loading="lazy"><div><small>Proyecto festivo · Java y web</small><b>Árbol de Navidad</b><span aria-hidden="true">↗</span></div></a>
+</div></section>
+</div></div>
+</main><footer class="project-footer wrap"><a href="../index.html">Álvaro Espinosa</a><a href="../index.html#proyectos">Volver a proyectos ↑</a></footer>
+</body></html>
