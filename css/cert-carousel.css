@@ -2,3 +2,23 @@
 .cert-carousel.carousel-ready .cert-grid.is-dragging,
 .cert-carousel.carousel-ready .cert-grid.is-dragging a{cursor:grabbing}
 .cert-carousel.carousel-ready .cert-grid .certificate-image img{-webkit-user-drag:none}
+
+.cert-carousel.carousel-ready .cert-controls{
+  position:absolute;inset:0;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  gap:0;margin:0;pointer-events:none
+}
+.cert-carousel.carousel-ready .cert-arrow{
+  inline-size:clamp(44px,6vw,52px);block-size:clamp(44px,6vw,52px);min-inline-size:44px;
+  display:grid;place-items:center;flex:none;border-radius:50%;font-size:0;pointer-events:auto;
+  box-shadow:0 3px 12px #20386c23
+}
+.cert-carousel.carousel-ready .cert-arrow span{display:none}
+.cert-carousel.carousel-ready .cert-arrow::before{
+  content:"";width:.54rem;height:.54rem;border:solid currentColor;border-width:2px 2px 0 0;
+  transform:translateX(-1px) rotate(45deg)
+}
+.cert-carousel.carousel-ready .cert-arrow[data-step="-1"]::before{transform:translateX(1px) rotate(-135deg)}
+.cert-carousel.carousel-ready .cert-arrow:focus-visible{outline:2px solid #244bb4;outline-offset:3px}
+@media(max-width:520px){
+  .cert-carousel.carousel-ready .cert{width:calc(100% - 96px)}
+}

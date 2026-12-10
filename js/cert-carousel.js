@@ -4,10 +4,10 @@
   if (!carousel) return;
   const slides = [...carousel.querySelectorAll('.cert')];
   const controls = carousel.querySelector('.cert-controls');
-  const dots = carousel.querySelector('.cert-dots');
   const status = carousel.querySelector('.cert-status');
   const stage = carousel.querySelector('.cert-grid');
-  if (slides.length < 2 || !controls || !dots || !status || !stage) return;
+  if (slides.length < 2 || !controls || !status || !stage) return;
+  const arrows = [...controls.querySelectorAll('[data-step]')];
 
   const count = slides.length;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,31 +17,22 @@
   const state = { position: 0 };
   let target = 0, selected = -1, pointer = null, tween = null, frame = 0, suppressClick = false;
 
-  const markers = slides.map((slide, index) => {
-    const marker = document.createElement('button');
-    marker.type = 'button';
-    marker.textContent = String(index + 1);
-    marker.setAttribute('aria-label', slide.querySelector('h3').textContent);
-    marker.addEventListener('click', () => goTo(target + relative(index - target)));
-    dots.append(marker);
+  slides.forEach((slide, index) => {
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'diapositiva');
     slide.setAttribute('aria-label', (index + 1) + ' de ' + count);
-    return marker;
   });
 
   function select(index) {
     if (selected === index) return;
-    if (document.activeElement?.closest('.cert') && !slides[index].contains(document.activeElement)) markers[index].focus();
+    if (document.activeElement?.closest('.cert') && !slides[index].contains(document.activeElement)) arrows[0]?.focus({ preventScroll: true });
     selected = index;
     slides.forEach((slide, i) => {
       slide.inert = i !== index;
       if (i === index) {
         slide.removeAttribute('aria-hidden');
-        markers[i].setAttribute('aria-current', 'true');
       } else {
         slide.setAttribute('aria-hidden', 'true');
-        markers[i].removeAttribute('aria-current');
       }
     });
     status.textContent = 'Certificado ' + (index + 1) + ' de ' + count + ': ' + slides[index].querySelector('h3').textContent;
@@ -157,7 +148,7 @@
   window.addEventListener('pointercancel', event => endDrag(event, true));
   stage.addEventListener('lostpointercapture', event => { if (event.target === stage) endDrag(event, true); });
 
-  controls.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => goTo(target + Number(button.dataset.step))));
+  arrows.forEach(button => button.addEventListener('click', () => goTo(target + Number(button.dataset.step))));
   carousel.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();

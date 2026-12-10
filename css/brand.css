@@ -1,0 +1,2 @@
+.brand{font-family:var(--mono,"Cascadia Mono",Consolas,ui-monospace,monospace);font-size:.93rem;font-weight:700;line-height:1.55;letter-spacing:-.04em;text-decoration:none}
+.brand span{color:var(--accent,var(--blue,#244bb4))}

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Álvaro Espinosa · Desarrollo web y software</title>
+  <title>Álvaro Espinosa Montesinos · Desarrollo web y software</title>
   <meta name="description" content="Portfolio de Álvaro Espinosa, desarrollador de Valencia. Proyectos de software, web y juegos.">
   <meta name="theme-color" content="#f4efe4">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23244bb4'/%3E%3Cpath d='m14 21 12 11-12 11m18 0h18' stroke='%23fff' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
   <link rel="stylesheet" href="./css/portfolio.css">
@@ -34,13 +34,15 @@
   </header>
   <main id="main">
     <section class="frame hero" id="inicio" aria-labelledby="nombre">
-      <div class="hero-meta mono"><span><span class="dot"></span> Valencia, España</span><span>PORTFOLIO PERSONAL / 01</span></div>
-      <h1 id="nombre" aria-label="Álvaro Espinosa"><span><b class="accented" aria-hidden="true">A</b>lvaro</span><span>Espinosa<i>.</i></span></h1>
+      <div class="hero-identity">
+        <h1 id="nombre" aria-label="Álvaro Espinosa Montesinos"><span>Álvaro</span><span>Espinosa</span><span><em>Montesinos</em><i aria-hidden="true">.</i></span></h1>
+        <img class="hero-valencia" src="./assets/valencia-silueta.svg" width="600" height="255" alt="Siluetas del Micalet, las Torres de Serranos y el Hemisfèric de Valencia, junto a una Adidas Adizero EVO SL y la firma de código &lt;valencia/&gt;." decoding="async">
+      </div>
       <div class="hero-foot"><p>Desarrollo web y software.<br><span class="visually-hidden">De una idea a algo que puedes usar.</span><strong class="hero-phrase" aria-hidden="true"><span class="hero-phrase-text">De una idea a algo que puedes usar.</span></strong></p><a class="action mono" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a></div>
     </section>
     <section class="work" id="proyectos" aria-labelledby="titulo-proyectos">
       <div class="frame section">
-        <p class="eyebrow mono" data-reveal>01 / TRABAJO SELECCIONADO</p>
+        <p class="eyebrow mono" data-reveal>01 / MIS PROYECTOS</p>
         <h2 id="titulo-proyectos" data-reveal>Lo que he<br>desarrollado<span>.</span></h2>
         <div class="projects">
           <article class="project" id="proyecto-neon" data-project="neon" data-reveal>
@@ -75,7 +77,7 @@
       <p class="eyebrow mono" data-reveal>02 / SOBRE MÍ</p>
       <h2 id="titulo-bio" data-reveal>Entre el diseño<br>y el código<span>.</span></h2>
       <div class="bio-content" data-reveal>
-        <div class="bio-intro"><p>Estudio Desarrollo de Aplicaciones Multiplataforma y me interesa todo lo que convierte una idea en algo usable: desde una web para un negocio hasta un juego que puedes jugar con amigos.</p><p class="bio-signature">Soy <strong>Álvaro Espinosa</strong>.</p><p class="mono stack">CURIOSO · CREATIVO · CONSTANTE · DETALLISTA</p><a class="action mono" href="./conoceme.html">Conóceme mejor <span aria-hidden="true">↗</span></a></div>
+        <div class="bio-intro"><p>Estudio Desarrollo de Aplicaciones Multiplataforma y me interesa todo lo que convierte una idea en algo usable: desde una web para un negocio hasta un juego que puedes jugar con amigos.</p><p class="bio-signature">Soy <strong>Álvaro Espinosa</strong>.</p><p class="mono stack">CURIOSO · CREATIVO · CONSTANTE · DETALLISTA</p><div class="bio-actions"><a class="action mono" href="./conoceme.html">Conóceme mejor <span aria-hidden="true">↗</span></a><a class="action mono setup-teaser" href="./setup.html">Explorar mi setup 3D <span aria-hidden="true">↗</span></a></div></div>
         <figure class="bio-photo"><img src="./assets/yo.png" width="1229" height="1280" alt="Retrato de Álvaro Espinosa" loading="lazy" decoding="async"><figcaption class="mono">ÁLVARO ESPINOSA / VALENCIA</figcaption></figure>
       </div>
     </section>
@@ -104,9 +106,8 @@
         <h3 id="titulo-certificaciones" data-reveal>Certificaciones<span>.</span></h3>
       <div class="cert-carousel" aria-label="Galería de certificados">
         <div class="cert-controls" hidden>
-          <button type="button" class="cert-arrow" data-step="-1" aria-label="Certificado anterior">←</button>
-          <div class="cert-dots" role="group" aria-label="Elegir certificado"></div>
-          <button type="button" class="cert-arrow" data-step="1" aria-label="Certificado siguiente">→</button>
+          <button type="button" class="cert-arrow" data-step="-1" aria-label="Certificado anterior"><span aria-hidden="true">‹</span></button>
+          <button type="button" class="cert-arrow" data-step="1" aria-label="Certificado siguiente"><span aria-hidden="true">›</span></button>
         </div>
         <p class="visually-hidden cert-status" role="status" aria-live="polite"></p>
         <div class="cert-grid">

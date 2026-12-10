@@ -38,3 +38,15 @@ La radio arranca en silencio; el botón de sonido inicia la reproducción por pe
 
 - [LinkedIn](https://www.linkedin.com/in/alvaroespinosamontesinos/)
 - [GitHub](https://github.com/espinosa-dev)
+
+## Setup interactivo
+
+La página `setup.html` ofrece una recreación estilizada del escritorio, con una vista del interior de la torre y fichas navegables con ratón, teclado y toque. El 3D se carga al abrir la página. Las fichas se abren al pulsar el objeto directamente, o desde la lista accesible; si WebGL no está disponible, la lista sigue funcionando. La pizarra guarda sus dibujos solo en el almacenamiento local del navegador. No se incluyen las fotos de referencia.
+
+Edita las fichas en `setup.html`; los modelos se crean con primitivas en `js/setup-scene.js`. Para regenerar el script tras tocar el modelo, ejecuta:
+
+```powershell
+npx --yes esbuild@0.25.0 js/setup-scene.js --bundle --minify --format=iife --global-name=PortfolioSetup3D --target=chrome105,firefox105,safari16 --outfile=js/setup.bundle.js
+```
+
+Three.js 0.170.0 se conserva localmente con su licencia MIT en `assets/vendor/three/`.

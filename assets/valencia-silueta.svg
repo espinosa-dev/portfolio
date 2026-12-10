@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="255" viewBox="0 0 600 255">
+  <title>Siluetas de València y el running</title>
+  <desc>El Micalet, las Torres de Serranos y el Hemisfèric, junto a unas Adidas Adizero EVO SL dibujadas de perfil y la firma de código &lt;valencia/&gt;.</desc>
+  <style>
+    .outline { stroke: #2854ba; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .shoe-shape { fill: none; stroke: #2854ba; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+    .shoe-detail { fill: none; stroke: #2854ba; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+    .code-mark { fill: none; stroke: #2854ba; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+    @media (prefers-reduced-motion: no-preference) {
+      .outline, .shore, .shoe-shape, .shoe-detail, .code-mark {
+        stroke-dasharray: 1;
+        animation: trace var(--draw, .55s) var(--at, 0s) cubic-bezier(.36,.1,.24,1) both;
+      }
+      @keyframes trace { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+    }
+  </style>
+  <g fill="none">
+    <!-- Micalet: espadaña, cuerpo octogonal, arcos y contrafuertes. -->
+    <path pathLength="1" class="outline" style="--at:.03s;--draw:.56s" d="M56 207v-43h15V73l8-6V47h8V36h7V25h5v11h8v11h9v21l8 6v90h11v43Z"/>
+    <path pathLength="1" class="outline" style="--at:.33s;--draw:.40s" d="M72 65h52v10H72zM66 110h63v4H66z"/>
+    <!-- Portal y dos torres almenadas de Serranos. -->
+    <path pathLength="1" class="outline" style="--at:.42s;--draw:.83s" d="M150 207v-76l-6-4v-11h7v-10h8v9h7v-9h9v9h8v-9h8v9h6v-9h9v11h7v11l-5 5v21h9v-9h8v9h9v-9h8v9h9v-9h8v9h9v-21l-5-5v-11h7v-11h8v9h7v-9h8v9h8v-9h8v9h8v-9h8v10h7v11l-6 4v76Z"/>
+    <!-- Cubierta curva del Hemisfèric. -->
+    <path pathLength="1" class="outline" style="--at:.88s;--draw:.55s" d="M343 204c30-36 58-68 113-78 50-8 95 17 130 78ZM322 207h268v3H322z"/>
+  </g>
+  <g fill="none">
+    <path pathLength="1" class="outline" style="--at:.38s;--draw:.49s" d="M89 65V52q0-5 8-11 8 6 8 11v13zM88 118V90q0-9 10-17 10 8 10 17v28z"/>
+    <path pathLength="1" class="outline" style="--at:.54s;--draw:.24s" d="M98 71h2v50h-2z"/>
+    <path pathLength="1" class="outline" style="--at:.82s;--draw:.49s" d="M222 207v-24q0-15 17-28 17 13 17 28v24z"/>
+    <path pathLength="1" class="outline" style="--at:.94s;--draw:.50s" d="M171 158v-14q4-6 8 0v14zm0 28v-12q4-6 8 0v12zm116-28v-14q4-6 8 0v14zm0 28v-12q4-6 8 0v12z"/>
+    <path pathLength="1" class="outline" style="--at:1.03s;--draw:.55s" d="M363 198c30-28 56-46 93-47 41-3 72 12 107 47-47-21-76-24-107-24-34 0-58 6-93 24z"/>
+  </g>
+  <g fill="none" stroke="#2854ba" stroke-linecap="round">
+    <path pathLength="1" class="shore" style="--at:1.04s;--draw:.72s" stroke-width="2.4" d="M18 208h572"/>
+    <path pathLength="1" class="shore" style="--at:1.43s;--draw:.6s" opacity=".5" stroke-width="1.25" d="M51 220c53 0 62 3 109 3s61-3 106-3 67 3 113 3 66-3 104-3 63 2 88 2"/>
+    <path pathLength="1" class="shore" style="--at:1.78s;--draw:.57s" opacity=".3" stroke-width="1.15" d="M128 231h102m61 0h48m86 0h97M175 241h118m61 0h57"/>
+  </g>
+  <!-- Original line illustration, based on the Adidas Adizero EVO SL (KI9440). Kept above the original city contours. -->
+  <g transform="translate(321 3) scale(.81)">
+    <!-- The upper: shallow heel collar, fast descending laces and an upturned forefoot. -->
+    <path pathLength="1" class="shoe-shape" style="--at:1.04s;--draw:.64s" d="M25 92C21 83 21 73 24 61l7-21c2-7 7-11 13-9 10 5 19 10 32 9 10 0 15-6 28-21 6-7 12-10 18-6l12 10 18 2 22 17c15 11 34 19 59 25l32 7q16 4 22 13l1 5c-17 8-43 13-79 17l-63 2-87-6Z"/>
+    <!-- Foam rocker and swept heel cantilever: drawn as separate continuous contours. -->
+    <path pathLength="1" class="shoe-shape" style="--at:1.47s;--draw:.58s" d="M22 84c28 4 58 11 94 13 39 3 81 2 116-3 25-3 42-9 52-13q5 3 5 9c-9 10-28 18-57 24-36 8-80 12-128 10l-71-3q-14-1-26-8c11-4 14-9 13-15Z"/>
+    <path pathLength="1" class="shoe-shape" style="--at:1.92s;--draw:.42s" d="M27 120c29 3 58 4 83 4l51-1-9 3c-17 2-36 2-50 2-32 0-58-1-75-5Zm163 2c34-3 66-12 89-24q-7 9-30 17c-19 6-43 11-68 12Z"/>
+    <!-- Wide printed three stripes, lace rows and the lateral heel seam. -->
+    <path pathLength="1" class="shoe-shape" style="--at:1.65s;--draw:.46s" d="m122 46 12 4-21 44-14-1zm20 9 12 6-16 35h-14zm21 10 12 5-11 27h-13z"/>
+    <path pathLength="1" class="shoe-detail" style="--at:1.78s;--draw:.44s" d="m107 32 18 10m-9-18 17 10m-6-13 17 9m-4-3 16 11M39 44q13 10 29 10l14-3M35 55q4 13 0 24"/>
+    <path pathLength="1" class="shoe-detail" style="--at:2.04s;--draw:.48s" opacity=".58" d="M23 103c36 5 67 11 107 11 46 0 85-4 122-14"/>
+  </g>
+  <g transform="translate(155 41) scale(1.13)" role="img" aria-label="&lt;valencia/&gt;" opacity=".87">
+    <path pathLength="1" class="code-mark" style="--at:2.44s;--draw:.21s" opacity=".69" d="m-20 8 4 4-4 4m7 1h5"/>
+    <path pathLength="1" class="code-mark" style="--at:2.46s;--draw:.15s" d="M10 6 3 12l7 6"/>
+    <path pathLength="1" class="code-mark" style="--at:2.54s;--draw:.22s" d="m16 8 4 10 4-10m4 2c1-3 8-3 8 0v8m0-5h-5c-5 0-5 5 0 5 2 0 4-1 5-2m6-12v14h3"/>
+    <path pathLength="1" class="code-mark" style="--at:2.66s;--draw:.22s" d="M49 13h8c0-7-8-7-8-1v2c0 4 6 5 8 2m4-8v10m0-7c2-3 8-5 8 1v6m12-8c-3-4-8-2-8 2v2c0 4 5 6 8 2"/>
+    <path pathLength="1" class="code-mark" style="--at:2.80s;--draw:.20s" d="M86 8v10m0-14v.1m5 5c1-3 8-3 8 1v8m0-5h-5c-5 0-5 5 0 5 2 0 4-1 5-2"/>
+    <path pathLength="1" class="code-mark" style="--at:2.95s;--draw:.19s" d="m110 4-6 15m11-13 7 6-7 6"/>
+  </g>
+</svg>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe4">
+  <meta name="description" content="Explora el escritorio y los componentes del PC de Álvaro Espinosa en 3D.">
+  <title>Mi setup · Álvaro Espinosa</title>
+  <link rel="stylesheet" href="./css/portfolio.css">
+  <link rel="stylesheet" href="./css/setup.css">
+  <script defer src="./js/setup-whiteboard.js"></script>
+  <script defer src="./js/setup-ui.js" data-scene-src="./js/setup.bundle.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+</head>
+<body class="setup-page">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="masthead"><div class="frame setup-bar">
+    <a class="brand mono" href="./index.html#inicio">espinosadev<span>_</span></a>
+    <a class="setup-return mono" href="./index.html#sobre-mi">← Volver a Sobre mí</a>
+  </div></header>
+  <main class="frame" id="main">
+    <header class="setup-intro"><p class="eyebrow mono"><i></i> ESPACIO DE TRABAJO / 01</p>
+      <h1>Mi setup<span>.</span></h1>
+    </header>
+    <section class="setup-shell" aria-label="Explorador del escritorio" data-setup data-mode="desk">
+      <div class="setup-stage" data-stage>
+        <div class="setup-stage-top mono"><span><i></i> <span data-view-name>VISTA / ESCRITORIO</span></span></div>
+        <div class="setup-canvas" data-canvas aria-hidden="true"></div>
+        <div class="setup-static" data-preview>
+          <svg viewBox="0 0 640 290" aria-hidden="true" fill="none">
+            <path d="M66 206h499l45 48H30z" fill="#263e6a" stroke="#6884c5"/>
+            <path d="M66 255v27m496-27v27" stroke="#9bb2e0" stroke-width="8"/>
+            <g stroke="#86a8ff" stroke-width="3"><path d="M86 113l145-10v79l-145 16z" fill="#16275d"/><path d="M252 102h153v92H252z" fill="#16275d"/><path d="M158 191v17m169-13v13"/><path d="M462 100l62-34 44 14v123l-67 31-39-15z" fill="#151d2d"/><path d="M501 112v122m0-122 67-32"/></g>
+            <g stroke="#53e2e8" stroke-width="3"><path d="m99 127 72-4m-72 15 110-8m58-10h35m-35 12h72m-72 14h90"/><ellipse cx="535" cy="124" rx="19" ry="15"/><ellipse cx="535" cy="157" rx="19" ry="15"/><ellipse cx="535" cy="190" rx="19" ry="15"/></g>
+            <path d="M276 213h102l9 15H268z" fill="#111d37" stroke="#6b8eb2"/><path d="M403 220q0-12 9-12 10 0 11 11l-2 8h-15z" fill="#111d37" stroke="#6b8eb2"/>
+          </svg>
+          <p data-view-status role="status">Cargando el escritorio 3D…</p>
+        </div>
+        <div class="setup-stage-bottom mono"><span data-hint>Pulsa un objeto para abrir su ficha.</span></div>
+      </div>
+      <aside class="setup-panel" aria-label="Fichas del setup">
+        <p class="setup-panel-label mono" data-panel-label>01 / ESCRITORIO</p>
+        <div class="setup-actions">
+          <button type="button" class="setup-primary" data-enter><span data-enter-label>Ver componentes</span> <span aria-hidden="true">↗</span></button>
+          <button type="button" class="setup-primary" data-exit hidden>← Volver al escritorio</button>
+        </div>
+        <details class="setup-shortcuts" data-shortcuts open>
+          <summary>Elegir desde la lista</summary>
+          <div class="setup-selectors" data-desk-controls aria-label="Objetos del escritorio">
+            <button type="button" data-choice="monitor-main">MSI 27″</button><button type="button" data-choice="monitor-left">MSI 24″</button><button type="button" data-choice="keyboard">Teclado</button><button type="button" data-choice="mat">Alfombrilla</button><button type="button" data-choice="mouse">Ratón</button><button type="button" data-choice="speaker">Altavoz JBL</button><button type="button" data-choice="medals">Medallas</button><button type="button" data-choice="bibs">Dorsales</button><button type="button" data-choice="baskets">Cestas</button><button type="button" data-choice="whiteboard">Pizarra</button>
+          </div>
+          <div class="setup-selectors" data-inside-controls aria-label="Componentes del PC" hidden>
+            <button type="button" data-choice="cpu">CPU</button><button type="button" data-choice="gpu">Gráfica</button><button type="button" data-choice="ram">RAM</button><button type="button" data-choice="board">Placa</button><button type="button" data-choice="ssd">SSD 1 TB</button><button type="button" data-choice="ssd-secondary">SSD 2 TB</button><button type="button" data-choice="cooler">Refrigeración</button><button type="button" data-choice="power">Fuente</button>
+          </div>
+        </details>
+        <p class="visually-hidden" data-selection-status role="status"></p>
+        <div class="setup-details">
+          <article data-card="desk"><p class="mono">PUNTO DE PARTIDA</p><h2>Entre pantallas y medallas.</h2><p>Dos monitores para trabajar, un rincón para el running y una torre negra con tres ventiladores RGB en el frontal.</p><small>Recreación estilizada del escritorio, no a escala.</small></article>
+          <article data-card="tower" hidden><p class="mono">INTERIOR DEL PC</p><h2>Cougar Archon Mesh 2 Black</h2><p>Escoge una pieza para ver el modelo y sus especificaciones.</p><small>Los SSD y la fuente se muestran de forma esquemática para que se puedan seleccionar.</small></article>
+          <article data-card="monitor-main" hidden><p class="mono">ESCRITORIO / PANTALLA CENTRAL</p><h2>MSI de 27″</h2><p>El monitor principal, justo delante del teclado.</p></article>
+          <article data-card="monitor-left" hidden><p class="mono">ESCRITORIO / PANTALLA IZQUIERDA</p><h2>MSI de 24″</h2><p>La segunda pantalla, colocada en ángulo a la izquierda.</p></article>
+          <article data-card="keyboard" hidden><p class="mono">PERIFÉRICOS / TECLADO</p><h2>MADKAT de Rubius</h2><p>Teclado compacto con teclas grises, retroiluminación roja y dial en la esquina superior derecha.</p></article>
+          <article data-card="mat" hidden><p class="mono">PERIFÉRICOS / ALFOMBRILLA</p><h2>Alfombrilla MADKAT</h2><p>La alfombrilla negra de Rubius, con patrón de chevrones y detalles dorados.</p></article>
+          <article data-card="mouse" hidden><p class="mono">PERIFÉRICOS / RATÓN</p><h2>Logitech G305</h2><p>Ratón inalámbrico negro.</p></article>
+          <article data-card="speaker" hidden><p class="mono">ESCRITORIO / AUDIO</p><h2>Altavoz JBL</h2><p>Pequeño, cuadrado y azul. Está entre el monitor principal y la torre.</p></article>
+          <article data-card="medals" hidden><p class="mono">ESCRITORIO / RUNNING</p><h2>Medallas</h2><p>Las medallas cuelgan del panel que tengo detrás del escritorio. Un pequeño recordatorio de lo que disfruto corriendo.</p><a href="./conoceme.html#carreras">Ver recuerdos de carreras ↗</a></article>
+          <article data-card="bibs" hidden><p class="mono">ESCRITORIO / RUNNING</p><h2>Dorsales de carreras</h2><p>Los guardo junto a las medallas.</p><dl class="setup-specs"><div><dt>Ponle Freno 2026</dt><dd>1261</dd></div><div><dt>Pas Ras 37.ª edición</dt><dd>1938</dd></div><div><dt>Pas Ras 38.ª edición</dt><dd>997</dd></div></dl><a href="./conoceme.html#carreras">Ver recuerdos de carreras ↗</a></article>
+          <article data-card="baskets" hidden><p class="mono">PANEL / ORGANIZACIÓN</p><h2>Cestas del panel</h2><p>Una cesta para rotuladores y otra para el mando de PS4. Así los tengo a mano sin ocupar la mesa.</p></article>
+          <article data-card="whiteboard" hidden><p class="mono">PANEL / PIZARRA</p><h2>Mi pizarra</h2>
+            <p>Dibuja con el ratón o con el dedo, o escribe una nota. Solo se guarda en este navegador; no se envía a nadie.</p>
+            <div class="whiteboard-tools" aria-label="Herramientas de la pizarra">
+              <button type="button" data-ink="#1b3361" aria-pressed="true" aria-label="Rotulador azul"><span style="--ink-swatch:#1b3361"></span> Azul</button>
+              <button type="button" data-ink="#bd4356" aria-pressed="false" aria-label="Rotulador rojo"><span style="--ink-swatch:#bd4356"></span> Rojo</button>
+              <button type="button" data-ink="erase" aria-pressed="false">Goma</button>
+              <button type="button" data-undo disabled>Deshacer</button>
+              <button type="button" data-clear>Limpiar</button>
+            </div>
+            <canvas class="whiteboard" width="640" height="288" data-board-canvas aria-label="Área para dibujar con ratón o dedo"></canvas>
+            <form class="whiteboard-note" data-board-form>
+              <label for="board-note-text">Escribir una nota</label>
+              <div><input id="board-note-text" maxlength="70" type="text" placeholder="Tu nota…"><button type="submit">Añadir</button></div>
+            </form>
+            <p class="visually-hidden" role="status" data-board-status></p>
+          </article>
+          <article data-card="cpu" hidden><p class="mono">01 / PROCESADOR</p><h2>AMD Ryzen 7 8700F</h2><p>Debajo del bloque de refrigeración, en el centro de la placa base.</p><dl class="setup-specs"><div><dt>Núcleos / hilos</dt><dd>8 / 16</dd></div><div><dt>Plataforma</dt><dd>AM5</dd></div></dl></article>
+          <article data-card="gpu" hidden><p class="mono">02 / GRÁFICA</p><h2>ASUS Dual RTX 5060</h2><p>Gráfica con dos ventiladores.</p><dl class="setup-specs"><div><dt>Memoria</dt><dd>8 GB GDDR7</dd></div></dl></article>
+          <article data-card="ram" hidden><p class="mono">03 / MEMORIA</p><h2>32 GB DDR5 RGB</h2><p>Dos módulos de 16 GB a 6000 MT/s.</p></article>
+          <article data-card="board" hidden><p class="mono">04 / PLACA BASE</p><h2>ASUS Prime B650M-A WiFi</h2><p>Placa base micro-ATX.</p><dl class="setup-specs"><div><dt>Chipset</dt><dd>AMD B650</dd></div><div><dt>Conexiones</dt><dd>Wi-Fi 6 · 2,5 GbE</dd></div></dl></article>
+          <article data-card="ssd" hidden><p class="mono">05 / ALMACENAMIENTO PRINCIPAL</p><h2>SSD NVMe de 1 TB</h2><p>Unidad principal en formato M.2.</p></article>
+          <article data-card="ssd-secondary" hidden><p class="mono">05 / ALMACENAMIENTO SECUNDARIO</p><h2>SSD NVMe de 2 TB</h2><p>Segunda unidad M.2. Con la principal, el equipo suma 3 TB de almacenamiento nominal.</p></article>
+          <article data-card="cooler" hidden><p class="mono">06 / REFRIGERACIÓN</p><h2>Valkyrie A-240</h2><p>Refrigeración líquida con radiador de 240 mm en la parte superior.</p></article>
+          <article data-card="power" hidden><p class="mono">07 / FUENTE</p><h2>Cougar Atlas de 650 W</h2><p>Fuente de alimentación con certificación 80 Plus Bronze, en la parte baja de la torre.</p></article>
+        </div>
+        <noscript><p>Activa JavaScript para explorar en 3D. El equipo lleva un Ryzen 7 8700F, una ASUS Dual RTX 5060 de 8 GB, 32 GB DDR5 y dos SSD NVMe de 1 TB y 2 TB.</p></noscript>
+      </aside>
+    </section>
+  </main>
+  <footer class="frame footer mono"><span>ÁLVARO ESPINOSA / ESPINOSADEV</span><a href="./index.html">Volver al portfolio ↑</a></footer>
+</body>
+</html>
