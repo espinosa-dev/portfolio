@@ -93,3 +93,14 @@ h2{font-size:clamp(1.72rem,3.8vw,3.42rem);line-height:1.03;letter-spacing:-.055e
 @media(max-width:1050px){.project-content>.chapter{grid-template-columns:1fr}}
 @media(max-width:730px){.project-body{grid-template-columns:1fr;gap:0}.project-body .section-nav{position:sticky;top:64px;z-index:2;display:flex;flex-wrap:nowrap;gap:.85rem;overflow:auto;max-height:none;white-space:nowrap;margin:0;padding:0 .24rem;background:var(--paper);border-right:0;border-bottom:1px solid var(--line);scrollbar-width:thin}.project-body .section-nav::before{display:none}.project-body .section-nav a{flex:none;padding-inline:.15rem}.chapter{scroll-margin-top:2.5rem}}
 @media(max-width:460px){.project-body .section-nav{top:57px}.architecture{grid-template-columns:1fr}}
+
+/* Repository map: the local preview works without contacting third parties. */
+.architecture .repo-inspector{grid-column:1/-1;min-width:0;background:#edf4ff;border-color:#abbfe8;margin-top:.25rem}
+.repo-inspector-head{display:grid;gap:.45rem}
+.repo-inspector .repo-inspector-head h3{margin:0;color:#163c90;font-size:clamp(1.05rem,2vw,1.35rem)}
+.repo-map{list-style:none;padding:.75rem;margin:.75rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.6rem;background:radial-gradient(#bacbea 1px,transparent 1px) #e1ebff;background-size:10px 10px;border:1px solid #c0d0f0}
+.repo-map li{min-width:0;padding:.58rem;background:#fff;border:1px solid #aebfe4;border-left:3px solid #3561bb;display:grid;gap:.25rem;overflow-wrap:anywhere}
+.repo-map b{font-size:.83rem;color:#1c325b}
+.repo-map code{line-height:1.35;color:#3c5279}
+.repo-actions{margin-top:.75rem}
+.repo-actions .button{font-size:.8rem;min-height:44px}
