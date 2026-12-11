@@ -104,3 +104,10 @@ h2{font-size:clamp(1.72rem,3.8vw,3.42rem);line-height:1.03;letter-spacing:-.055e
 .repo-map code{line-height:1.35;color:#3c5279}
 .repo-actions{margin-top:.75rem}
 .repo-actions .button{font-size:.8rem;min-height:44px}
+
+/* NEON project branding; the portfolio retains its own tab icon. */
+.neon-project-title{display:grid;grid-template-columns:clamp(46px,16%,94px) minmax(0,1fr);align-items:center;gap:clamp(.65rem,2vw,1.15rem);padding:clamp(.8rem,2.4vw,1.2rem);background:#0b1528;border:1px solid #295478;box-shadow:inset 0 0 16px #2b518034;line-height:1}
+.neon-title-text{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.neon-project-mark,.neon-project-wordmark{display:block;width:100%;height:auto}
+.neon-project-wordmark{filter:drop-shadow(0 3px 1px #050916)}
+.neon-project-cover img{aspect-ratio:16/9;object-fit:contain;background:#0b1528}
