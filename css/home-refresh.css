@@ -8,7 +8,7 @@
 .skills-band{background:#e5edfe;border-block:1px solid #c6d4f1}
 .contact{background:var(--paper);border:0}
 .project-archive{margin-top:calc(2.2rem + 9px)}
-.project-ribbon{position:absolute;z-index:1;inset:auto auto 1rem 0;padding:.39rem 1.3rem .43rem .85rem;background:#ffe093;color:#2c2312;clip-path:polygon(0 0,100% 0,calc(100% - .55rem) 50%,100% 100%,0 100%);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;box-shadow:0 2px 6px #10182433}
+.project-copy .project-ribbon{display:inline-block;align-self:start;justify-self:start;padding:.32rem 1.05rem .32rem .62rem;background:#ffe093;color:#2c2312;clip-path:polygon(0 0,100% 0,calc(100% - .42rem) 50%,100% 100%,0 100%);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800}
 .hero-phrase{display:inline-grid;max-width:100%;grid-template-columns:minmax(0,1fr);color:var(--accent);min-block-size:1.55em;vertical-align:top}
 .hero-phrase-text,.hero-phrase-reserve{grid-area:1/1}
 .hero-phrase-reserve{visibility:hidden}

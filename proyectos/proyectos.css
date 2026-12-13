@@ -49,9 +49,10 @@ h2{font-size:clamp(1.72rem,3.8vw,3.42rem);line-height:1.03;letter-spacing:-.055e
 .chapter-copy pre{margin:0;padding:1rem;background:#1f2722;color:#fff;overflow:auto;line-height:1.6;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 .chapter-copy code{font: .84rem/1.6 var(--mono)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem}
-.gallery img{aspect-ratio:8/5;object-fit:contain;background:#e8e4dc;border:1px solid var(--line)}
+.gallery figure{min-width:0}
+.gallery img{width:100%;aspect-ratio:8/5;object-fit:cover;background:#e8e4dc;border:1px solid var(--line)}
 .phones{grid-template-columns:repeat(3,minmax(0,1fr))}
-.phones img{aspect-ratio:9/16;background:#ebe0d2}
+.phones img{aspect-ratio:9/16;object-position:center top;background:#ebe0d2}
 .gallery figcaption{line-height:1.45}
 .architecture{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.65rem}
 .architecture article{border:1px solid var(--line);background:var(--card);padding:clamp(13px,1.9vw,22px)}
