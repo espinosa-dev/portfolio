@@ -34,15 +34,6 @@
 .contact-actions button.action svg{flex:none}
 .copy-fallback{display:grid;gap:.45rem;width:min(100%,26rem);margin-top:1rem;font-weight:600}
 .copy-fallback input{width:100%;padding:.55rem;border:1px solid var(--line);background:#fff;color:var(--ink)}
-#terminal{background:#151c27;color:#e3eaf3;border:1px solid #566579;box-shadow:0 16px 70px #080c18a8}
-#terminal::backdrop{background:#0b1528aa;backdrop-filter:blur(2px)}
-.terminal-bar{background:#212c3b;border-color:#404e65}
-.terminal-bar h2{display:flex;gap:.55rem;align-items:center}
-.terminal-bar svg{width:1.25rem;height:1.25rem;color:#71c7ed}
-.terminal-output,.terminal-form input{background:#101620}
-.terminal-output .command,.terminal-form label{color:#8ed6f5}
-.terminal-form label span{color:#a7e9be}
-.terminal-output .gift{color:#ffdc91;font-weight:700}
 .terminal-confetti{display:block;position:fixed;inset:0;width:100vw;height:100dvh;margin:0;padding:0;border:0;overflow:hidden;background:transparent;pointer-events:none}
 .terminal-confetti i{position:absolute;width:.44rem;height:.8rem;top:-2rem;left:var(--start);animation:gift-fall var(--duration) var(--delay) cubic-bezier(.15,.55,.5,1) both}
 .terminal-confetti i:nth-child(3n){border-radius:50%;width:.55rem;height:.55rem}

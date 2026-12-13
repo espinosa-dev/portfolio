@@ -12,11 +12,13 @@
   <link rel="stylesheet" href="./css/portfolio.css">
   <link rel="stylesheet" href="./css/home-refresh.css">
   <link rel="stylesheet" href="./css/cert-carousel.css">
+  <link rel="stylesheet" href="./css/terminal.css">
   <link rel="stylesheet" href="./css/career.css">
   <link rel="stylesheet" href="./css/personal.css">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script defer src="./js/portfolio.js"></script>
+  <script defer src="./js/terminal.js"></script>
   <script defer src="./js/cert-carousel.js"></script>
   <script defer src="./js/career.js"></script>
   <script defer src="./js/navidad.js"></script>
@@ -186,11 +188,24 @@
     </div></section>
   </main>
   <footer class="frame footer mono"><span>ÁLVARO ESPINOSA / ESPINOSADEV</span><a href="#inicio">Volver arriba ↑</a></footer>
-  <dialog id="terminal" aria-labelledby="terminal-title">
-    <div class="terminal-bar mono"><h2 id="terminal-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 2 22l7.2-3.5c.3-2.7 1.4-4.3 2.8-4.3 1.5 0 2.5 1.6 2.8 4.3L22 22 12 2Zm0 4 3.2 6.5-3.2-1.6-3.2 1.6L12 6Z"/></svg> alvaro@arch: ~</h2><button class="terminal-close" type="button" aria-label="Cerrar terminal">×</button></div>
-    <p class="terminal-hint">Prueba <kbd>help</kbd> para ver los comandos. Usa ↑ y ↓ para recuperar el historial.</p>
-    <div id="terminal-output" class="mono terminal-output" role="log" aria-live="polite" aria-label="Salida de la terminal"></div>
-    <form class="terminal-form mono"><label for="command" aria-label="Comando"><span>~</span> $</label><input id="command" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="help" autofocus><button type="submit">Ejecutar</button></form>
+  <dialog id="terminal" class="mono" aria-labelledby="terminal-title">
+    <div class="terminal-bar">
+      <div class="terminal-lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2 id="terminal-title">alvaro@arch <span>~/portfolio</span></h2>
+      <button class="terminal-close" type="button" aria-label="Cerrar terminal">×</button>
+    </div>
+    <div class="terminal-status"><span>SESIÓN SIMULADA</span><span>SOLO LECTURA</span></div>
+    <div class="terminal-screen">
+      <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-label="Salida de la terminal"></div>
+      <div class="terminal-signal" aria-hidden="true"></div>
+    </div>
+    <div class="terminal-shortcuts" aria-label="Comandos sugeridos"><span>PRUEBA</span>
+      <button type="button" data-terminal-command="help">help</button>
+      <button type="button" data-terminal-command="neofetch">neofetch</button>
+      <button type="button" data-terminal-command="tree">tree</button>
+    </div>
+    <form class="terminal-form"><label for="command" aria-label="Comando"><span>~</span> $</label><input id="command" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Escribe un comando…" autofocus><button type="submit">Ejecutar</button></form>
+    <p class="terminal-keys"><span><kbd>Tab</kbd> completar · <kbd>↑↓</kbd> historial</span><span><kbd>Esc</kbd> salir</span></p>
   </dialog>
 </body>
 </html>

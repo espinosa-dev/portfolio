@@ -54,3 +54,7 @@ Three.js 0.170.0 se conserva localmente con su licencia MIT en `assets/vendor/th
 ## Árbol de Navidad web
 
 Desde Proyectos → Árbol de Navidad → Abrir el árbol web puedes encender las luces, elegir su color y activar la nieve. Los controles funcionan con teclado y la nieve queda estática si el dispositivo prefiere movimiento reducido. La escena vive fuera del portfolio: [GitHub Pages](https://espinosa-dev.github.io/ArbolNavidadWeb/) · [Repositorio](https://github.com/espinosa-dev/ArbolNavidadWeb).
+
+### Terminal interactiva
+
+La terminal del portfolio está simulada y no tiene acceso al sistema. La ficha de perfil de neofetch se inspira en [Neofetch](https://github.com/dylanaraps/neofetch). Tree dibuja el mapa de la web; ls -a muestra rutas ficticias y pistas; theme arch y theme ambar cambian solo la consola. Tab completa los comandos y argumentos compatibles, las flechas recuperan el historial y Escape cierra la ventana. La decoración animada respeta la preferencia de movimiento reducido.
