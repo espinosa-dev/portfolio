@@ -1,8 +1,10 @@
 (() => {
   'use strict';
-  const fallback = document.querySelector('.cert-carousel');
+  const section = document.querySelector('#certificaciones');
+  const heading = section?.querySelector('.cert-heading');
+  const fallback = section?.querySelector('.cert-carousel');
   const certificates = [...(fallback?.querySelectorAll('.cert-grid > .cert') ?? [])];
-  if (certificates.length < 2) return;
+  if (!heading || certificates.length < 2) return;
 
   const media = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 580px)');
   const clamp = value => Math.max(0, Math.min(1, value));
@@ -18,11 +20,10 @@
     const out = window.gsap?.parseEase('power3.out') ?? (p => 1 - (1 - p) ** 3);
     const journey = node('div', 'cert-journey');
     const stage = node('div', 'cert-stage');
+    const viewport = node('div', 'cert-viewport');
     const deck = node('div', 'cert-deck');
     const gallery = node('div', 'cert-gallery');
     deck.setAttribute('aria-hidden', 'true');
-    stage.setAttribute('role', 'region');
-    stage.setAttribute('aria-label', 'Recorrido de certificaciones');
     stage.tabIndex = -1;
     const tiles = [], cards = [];
     for (const original of certificates) {
@@ -50,9 +51,11 @@
       gallery.append(card);
       cards.push(card);
     }
-    stage.append(deck, gallery);
+    viewport.append(deck, gallery);
     journey.append(stage);
-    fallback.before(journey);
+    heading.before(journey);
+    stage.append(heading, viewport);
+    section.classList.add('has-cert-journey');
     fallback.hidden = true;
 
     const first = .84;
@@ -63,7 +66,7 @@
     const available = () => Math.max(1, journey.offsetHeight - stage.offsetHeight);
     function center(element) {
       let x = 0, y = 0;
-      for (let box = element; box && box !== stage; box = box.offsetParent) {
+      for (let box = element; box && box !== viewport; box = box.offsetParent) {
         x += box.offsetLeft;
         y += box.offsetTop;
       }
@@ -133,6 +136,8 @@
     observer.observe(journey);
     const resize = new ResizeObserver(measure);
     resize.observe(stage);
+    resize.observe(viewport);
+    resize.observe(heading);
     if (masthead) resize.observe(masthead);
     window.addEventListener('scroll', queue, { passive: true });
     measure();
@@ -143,8 +148,10 @@
       observer.disconnect();
       resize.disconnect();
       window.removeEventListener('scroll', queue);
+      section.classList.remove('has-cert-journey');
       fallback.hidden = false;
       if (journey.contains(document.activeElement)) fallback.querySelector('a')?.focus({ preventScroll: true });
+      journey.before(heading);
       journey.remove();
     };
   }
