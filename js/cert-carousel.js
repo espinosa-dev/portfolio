@@ -57,7 +57,7 @@
 
     const first = .84;
     const total = certificates.length + .16;
-    journey.style.setProperty('--cert-run', 1 + total * .66);
+    journey.style.setProperty('--cert-run', 1 + total * .86);
     const masthead = document.querySelector('.masthead');
     let active = -2, frame = 0, near = true, gone = false, offset = 0, origin;
     const available = () => Math.max(1, journey.offsetHeight - stage.offsetHeight);
@@ -93,7 +93,7 @@
       if (index >= 0) {
         for (let i = 1; i < cards.length; i++) {
           const start = first + i - .74;
-          const end = start + .48;
+          const end = start + .54;
           if (t < start) break;
           if (t < end) {
             const angle = 180 * ease(clamp((t - start) / (end - start)));

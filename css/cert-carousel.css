@@ -2,7 +2,7 @@
 .cert-journey{
   --cert-view:min(690px,calc(100svh - var(--cert-offset,70px) - 12px));
   height:calc(var(--cert-view) * var(--cert-run,3.75));
-  margin-top:.5rem;
+  margin-top:0;
 }
 .cert-stage{
   position:sticky;top:var(--cert-offset,70px);height:var(--cert-view);
@@ -10,6 +10,7 @@
 }
 .cert-deck,.cert-gallery{grid-area:1/1;min-width:0}
 .cert-deck{
+  align-self:start;margin-top:clamp(.5rem,3svh,1.65rem);
   width:min(94%,64rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   gap:clamp(.65rem,2vw,1.35rem);pointer-events:none;
 }
