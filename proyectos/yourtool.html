@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Una app de alquiler entre particulares: encuentra objetos cerca, reserva fechas, publica lo que no usas y gestiona la entrega y devolución desde el móvil.">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ficha técnica de YourTool: la app de alquiler entre particulares y su web de presentación con demo interactiva.">
 <title>YourTool · Álvaro Espinosa</title><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="stylesheet" href="proyectos.css"></head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -8,18 +8,18 @@
 <main id="main" class="wrap">
 <div class="breadcrumb"><a href="../index.html#proyectos">Portfolio / Proyectos</a><span aria-hidden="true"> / </span><span>YourTool</span></div>
 <section class="project-hero">
-<div class="hero-copy"><p class="kicker"><span>04 / 06</span> Proyecto DAM · App móvil en desarrollo</p>
-<h1>YourTool</h1><p class="lede">Una app de alquiler entre particulares: encuentra objetos cerca, reserva fechas, publica lo que no usas y gestiona la entrega y devolución desde el móvil.</p>
-<ul class="tags" aria-label="Tecnologías y herramientas"><li>Flutter</li><li>Dart</li><li>FlutterFlow</li><li>Firebase</li></ul>
-<div class="actions"><a href="#uso" class="button primary">Ver cómo funciona <span aria-hidden="true">↓</span></a></div>
-<p class="project-note">Repositorio privado · Sin demo pública</p></div>
+<div class="hero-copy"><p class="kicker"><span>04–05 / 07</span> App móvil + web de presentación</p>
+<h1>YourTool</h1><p class="lede">Una app de alquiler entre particulares y una web que enseña cómo funciona. Explora aquí el desarrollo de ambas piezas, desde la reserva en el móvil hasta el recorrido interactivo de la web.</p>
+<ul class="tags" aria-label="Tecnologías y herramientas"><li>Flutter</li><li>Dart</li><li>Firebase</li><li>Three.js</li><li>GSAP</li></ul>
+<div class="actions"><a href="https://espinosa-dev.github.io/YourTool-Web/" class="button primary">Abrir la web <span aria-hidden="true">↗</span></a><a href="#uso" class="button">Ver el flujo de la app</a></div>
+<p class="project-note">App en desarrollo, sin descarga pública. La web y su demo sí están disponibles.</p></div>
 <figure class="hero-figure"><span class="project-ribbon">En desarrollo</span><img width="1440" height="900" src="../assets/proyectos/yourtool-cover.svg" alt="Composición con las referencias de bienvenida y producto de YourTool"><figcaption>Referencias de diseño del proyecto <span>YourTool</span></figcaption></figure>
 </section>
 <div class="project-body">
-<nav class="section-nav" aria-label="En esta ficha"><a href="#descripcion">Descripción</a><a href="#uso">Recorrido</a><a href="#capturas">Referencias</a><a href="#arquitectura">Cómo está hecho</a><a href="#enlaces">Enlaces</a></nav>
+<nav class="section-nav" aria-label="En esta ficha"><a href="#descripcion">Descripción</a><a href="#uso">Recorrido</a><a href="#capturas">Referencias</a><a href="#arquitectura">Arquitectura de la app</a><a href="#web">Web de presentación</a><a href="#enlaces">Enlaces</a></nav>
 <div class="project-content">
 <section id="descripcion" class="chapter"><div><p class="eyebrow">01 / Contexto</p><h2>De qué va</h2></div><div class="chapter-copy">
-<p>YourTool es un proyecto intermodular de DAM: una app para alquilar entre particulares cosas que no compensa comprar para un solo uso, como una herramienta, una cámara o material de camping.</p>
+<p>YourTool nace de un grupo de amigos con una pregunta: ¿por qué comprar algo para usarlo una sola vez si alguien cerca ya lo tiene? La app está pensada para alquilar cosas como herramientas, cámaras o material de camping.</p>
 <p>La misma app sirve para los dos lados del alquiler. Quien busca un objeto puede explorar el catálogo o el mapa, filtrar por precio, ubicación o fechas, guardar favoritos y consultar perfiles y valoraciones. Quien ofrece un objeto puede publicarlo y gestionar sus anuncios y solicitudes.</p>
 </div></section>
 <section id="uso" class="chapter"><div><p class="eyebrow">02 / Recorrido</p><h2>Del catálogo a la devolución</h2></div><div class="architecture">
@@ -29,13 +29,22 @@
 <article><p class="eyebrow">04 / Entregar y devolver</p><h3>Registra el estado del objeto</h3><p>El flujo de entrega y devolución contempla QR o PIN, un checklist y fotos del antes y el después. También prevé un formulario para notificar incidencias.</p></article>
 </div></section>
 <section id="capturas" class="chapter gallery-chapter"><div><p class="eyebrow">03 / Pantallas</p><h2>Referencias del proyecto</h2></div><div class="gallery phones"><figure><a href="../assets/proyectos/yourtool-bienvenida.png" aria-label="Abrir imagen completa: Referencia gráfica original del proyecto: bienvenida."><img src="../assets/proyectos/yourtool-bienvenida.png" alt="Referencia gráfica original del proyecto: bienvenida." loading="lazy"></a><figcaption>Referencia gráfica original del proyecto: bienvenida.</figcaption></figure><figure><a href="../assets/proyectos/yourtool-producto.png" aria-label="Abrir imagen completa: Referencia gráfica original del proyecto: ficha de producto."><img src="../assets/proyectos/yourtool-producto.png" alt="Referencia gráfica original del proyecto: ficha de producto." loading="lazy"></a><figcaption>Referencia gráfica original del proyecto: ficha de producto.</figcaption></figure><figure><a href="../assets/proyectos/yourtool-perfil.png" aria-label="Abrir imagen completa: Referencia gráfica original del proyecto: perfil."><img src="../assets/proyectos/yourtool-perfil.png" alt="Referencia gráfica original del proyecto: perfil." loading="lazy"></a><figcaption>Referencia gráfica original del proyecto: perfil.</figcaption></figure></div></section>
-<section id="arquitectura" class="chapter"><div><p class="eyebrow">04 / Implementación</p><h2>Cómo está hecho</h2></div><div class="architecture">
+<section id="arquitectura" class="chapter"><div><p class="eyebrow">04 / Implementación</p><h2>Arquitectura de la app</h2></div><div class="architecture">
 <article><p class="eyebrow">01</p><h3>Inicialización y navegación</h3><p><code>lib/main.dart</code> inicializa Firebase y restaura <code>FFAppState</code> antes de montar Flutter. Las rutas usan GoRouter y el estado de autenticación; <code>lib/navigation/</code> contiene la barra compartida.</p></article>
 <article><p class="eyebrow">02</p><h3>Flujos por funcionalidad</h3><p><code>lib/home/</code> organiza el catálogo. <code>lib/product_rental/</code> separa detalle, galería y acciones; <code>lib/product_publish_review/</code> y <code>lib/provider_reservation_page/</code> cubren revisión de publicaciones y solicitudes. Mensajes y favoritos tienen sus propios módulos.</p></article>
 <article><p class="eyebrow">03</p><h3>Datos y despliegue</h3><p><code>lib/auth/firebase_auth/</code> y <code>lib/backend/</code> encapsulan autenticación y datos. <code>firebase/</code> contiene reglas de Firestore y Storage, índices y funciones. <code>pubspec.yaml</code> declara las dependencias, recursos y configuración Flutter. Los entornos privados no se incluyen en el portfolio.</p></article>
 <article><p class="eyebrow">04</p><h3>Pruebas del equipo</h3><p><code>test/</code> contiene pruebas de widgets y flujos (catálogo, formularios, alquiler, publicación y chat). El repositorio privado incluye <code>README.md</code> y <code>guion-test-yourtool.md</code> para arranque y pruebas. Las referencias de esta ficha son de diseño; no prometen que todos los flujos estén listos para público.</p></article>
 </div></section>
-<section id="enlaces" class="chapter"><div><p class="eyebrow">05 / Recursos</p><h2>Enlaces</h2></div><div class="chapter-copy"><ul class="resource-list"><li>Sin descarga pública; repositorio del equipo privado.</li></ul></div></section>
+<section id="web" class="chapter"><div><p class="eyebrow">05 / Web pública</p><h2>La web de YourTool</h2></div><div class="chapter-copy">
+<p>La web cuenta qué es YourTool, de dónde salió y quién lo hace. La demo enseña dos recorridos con pantallas reales y datos de prueba: alquilar un producto y ponerlo en alquiler. No ejecuta pagos, reservas ni operaciones de la app.</p>
+<div class="actions"><a href="https://espinosa-dev.github.io/YourTool-Web/" class="button primary">Visitar la web ↗</a><a href="https://espinosa-dev.github.io/YourTool-Web/#como-funciona" class="button">Ver la demo ↗</a></div>
+<div class="architecture">
+<article><p class="eyebrow">01 / Frontend</p><h3>Web estática</h3><p><code>index.html</code>, <code>css/</code> y <code>js/</code> separan contenido, diseño e interacción. Se sirve desde GitHub Pages sin backend ni compilación.</p></article>
+<article><p class="eyebrow">02 / Recorrido 3D</p><h3>Three.js y GSAP</h3><p><code>js/phone-model.js</code> construye el teléfono y <code>js/demo-3d.js</code> sincroniza los giros y las pantallas con el scroll. Las capturas en <code>assets/pantallas/</code> también se muestran en la vista estática si no hay WebGL o se prefiere menos movimiento.</p></article>
+</div>
+<div class="gallery"><figure><a href="../assets/proyectos/yourtool-web-portada.jpg"><img src="../assets/proyectos/yourtool-web-portada.jpg" alt="Portada de la web de YourTool con tres pantallas de la app" loading="lazy"></a><figcaption>Portada de la web de presentación.</figcaption></figure><figure><a href="../assets/proyectos/yourtool-web-producto.jpg"><img src="../assets/proyectos/yourtool-web-producto.jpg" alt="Sección que explica qué es YourTool y sus dos recorridos" loading="lazy"></a><figcaption>Explicación del producto y acceso a los recorridos.</figcaption></figure></div>
+</div></section>
+<section id="enlaces" class="chapter"><div><p class="eyebrow">06 / Recursos</p><h2>Enlaces</h2></div><div class="chapter-copy"><ul class="resource-list"><li><a href="https://espinosa-dev.github.io/YourTool-Web/">Web de presentación de YourTool</a></li><li><a href="https://github.com/espinosa-dev/YourTool-Web">Código de la web en GitHub</a></li><li>La app móvil aún no se puede descargar. El repositorio de la app sigue siendo privado.</li></ul></div></section>
 <section class="next-projects"><p class="eyebrow">Más del portfolio</p><h2>Otros proyectos</h2><div class="related">
 <a href="pacein.html"><img width="1440" height="900" src="../assets/proyectos/pacein-diario.webp" alt="" loading="lazy"><div><small>Flutter · Diario de running</small><b>PaceIn</b><span aria-hidden="true">↗</span></div></a>
 <a href="neon-survivor.html"><img width="1440" height="810" src="../assets/proyectos/neon-survivor-cover.webp" alt="" loading="lazy"><div><small>Arcade web · Cooperativo</small><b>NEON SURVIVOR</b><span aria-hidden="true">↗</span></div></a>

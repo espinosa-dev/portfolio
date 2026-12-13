@@ -9,7 +9,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const sections = new Map([
     ['inicio','#inicio'],['proyectos','#proyectos'],['sobre-mi','#sobre-mi'],['experiencia','#experiencia'],['formacion','#formacion'],['certificaciones','#certificaciones'],['habilidades','#habilidades'],['contacto','#contacto'],
-    ['neon','#proyecto-neon'],['yourtool','#proyecto-yourtool'],['ods','#proyecto-ods'],['ryo','#proyecto-ryo'],['navidad','#proyecto-navidad']
+    ['neon','#proyecto-neon'],['yourtool','#proyecto-yourtool'],['yourtool-web','#proyecto-yourtool-web'],['ods','#proyecto-ods'],['ryo','#proyecto-ryo'],['navidad','#proyecto-navidad']
   ]);
   const history = [];
   let cursor = 0, draft = '';
