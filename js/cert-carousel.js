@@ -1,169 +1,157 @@
 (() => {
   'use strict';
-  const carousel = document.querySelector('.cert-carousel');
-  if (!carousel) return;
-  const slides = [...carousel.querySelectorAll('.cert')];
-  const controls = carousel.querySelector('.cert-controls');
-  const status = carousel.querySelector('.cert-status');
-  const stage = carousel.querySelector('.cert-grid');
-  if (slides.length < 2 || !controls || !status || !stage) return;
-  const arrows = [...controls.querySelectorAll('[data-step]')];
+  const fallback = document.querySelector('.cert-carousel');
+  const certificates = [...(fallback?.querySelectorAll('.cert-grid > .cert') ?? [])];
+  if (certificates.length < 2) return;
 
-  const count = slides.length;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const wrap = number => ((number % count) + count) % count;
-  const relative = number => wrap(number + count / 2) - count / 2;
-  const clamp = (number, min, max) => Math.max(min, Math.min(max, number));
-  const state = { position: 0 };
-  let target = 0, selected = -1, pointer = null, tween = null, frame = 0, suppressClick = false;
+  const media = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 580px)');
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const node = (tag, cls, label) => {
+    const element = document.createElement(tag);
+    if (cls) element.className = cls;
+    if (label) element.textContent = label;
+    return element;
+  };
+  let teardown;
+  function enable() {
+    const ease = window.gsap?.parseEase('sine.inOut') ?? (p => (1 - Math.cos(p * Math.PI)) / 2);
+    const out = window.gsap?.parseEase('power3.out') ?? (p => 1 - (1 - p) ** 3);
+    const journey = node('div', 'cert-journey');
+    const stage = node('div', 'cert-stage');
+    const deck = node('div', 'cert-deck');
+    const gallery = node('div', 'cert-gallery');
+    deck.setAttribute('aria-hidden', 'true');
+    stage.setAttribute('role', 'region');
+    stage.setAttribute('aria-label', 'Recorrido de certificaciones');
+    stage.tabIndex = -1;
+    const tiles = [], cards = [];
+    for (const original of certificates) {
+      const tile = node('div', 'cert-tile');
+      const thumbnail = original.querySelector('img').cloneNode();
+      thumbnail.alt = '';
+      thumbnail.loading = 'eager';
+      thumbnail.draggable = false;
+      tile.append(thumbnail);
+      deck.append(tile);
+      tiles.push(tile);
 
-  slides.forEach((slide, index) => {
-    slide.setAttribute('role', 'group');
-    slide.setAttribute('aria-roledescription', 'diapositiva');
-    slide.setAttribute('aria-label', (index + 1) + ' de ' + count);
-  });
+      const card = original.cloneNode(true);
+      card.classList.add('cert-sheet');
+      const image = card.querySelector('img');
+      image.loading = 'eager';
+      image.draggable = false;
+      const reflection = image.cloneNode();
+      reflection.removeAttribute('alt');
+      reflection.setAttribute('aria-hidden', 'true');
+      reflection.className = 'cert-reflection';
+      image.after(reflection);
+      card.querySelector('.meta').textContent = card.querySelector('.meta').textContent.replace(/^\d+\s*\/\s*/, '');
+      card.inert = true;
+      gallery.append(card);
+      cards.push(card);
+    }
+    stage.append(deck, gallery);
+    journey.append(stage);
+    fallback.before(journey);
+    fallback.hidden = true;
 
-  function select(index) {
-    if (selected === index) return;
-    if (document.activeElement?.closest('.cert') && !slides[index].contains(document.activeElement)) arrows[0]?.focus({ preventScroll: true });
-    selected = index;
-    slides.forEach((slide, i) => {
-      slide.inert = i !== index;
-      if (i === index) {
-        slide.removeAttribute('aria-hidden');
-      } else {
-        slide.setAttribute('aria-hidden', 'true');
+    const first = .84;
+    const total = certificates.length + .16;
+    journey.style.setProperty('--cert-run', 1 + total * .66);
+    const masthead = document.querySelector('.masthead');
+    let active = -2, frame = 0, near = true, gone = false, offset = 0, origin;
+    const available = () => Math.max(1, journey.offsetHeight - stage.offsetHeight);
+    function center(element) {
+      let x = 0, y = 0;
+      for (let box = element; box && box !== stage; box = box.offsetParent) {
+        x += box.offsetLeft;
+        y += box.offsetTop;
       }
-    });
-    status.textContent = 'Certificado ' + (index + 1) + ' de ' + count + ': ' + slides[index].querySelector('h3').textContent;
-  }
+      return { x: x + element.offsetWidth / 2, y: y + element.offsetHeight / 2 };
+    }
+    function measure() {
+      offset = (masthead?.getBoundingClientRect().height ?? 0) + 10;
+      journey.style.setProperty('--cert-offset', offset + 'px');
+      const small = center(tiles[0]);
+      const big = center(cards[0]);
+      origin = { x: small.x - big.x, y: small.y - big.y, sx: tiles[0].offsetWidth / cards[0].offsetWidth, sy: tiles[0].offsetHeight / cards[0].offsetHeight };
+      queue();
+    }
+    function draw() {
+      const distance = offset - journey.getBoundingClientRect().top;
+      const t = clamp(distance / available()) * total;
+      tiles.forEach((tile, i) => {
+        const p = out(clamp((t + .13 * clamp(1 + distance / 300) - i * .048) / .37));
+        const startX = (i < tiles.length / 2 ? -1 : 1) * (i % 3 === 0 ? 116 : 74);
+        const startY = i % 2 ? 52 : -46;
+        tile.style.transform = 'translate(' + ((1 - p) * startX) + 'vw,' + ((1 - p) * startY) + 'px) rotate(' + ((1 - p) * (i % 2 ? 11 : -11)) + 'deg)';
+        tile.style.opacity = p * (1 - ease(clamp((t - (i ? .43 : .55)) / (i ? .23 : .12))));
+      });
 
-  function draw() {
-    slides.forEach((slide, i) => {
-      const offset = relative(i - state.position);
-      const distance = Math.abs(offset);
-      const side = Math.min(1, distance);
-      const far = clamp((distance - 1) / Math.max(.01, Math.min(2, count / 2) - 1), 0, 1);
-      const opacity = (1 - .39 * side) * (1 - far * far * (3 - 2 * far));
-      const x = -50 + 40 * offset;
-      const z = -120 * side - 65 * far;
-      const angle = -Math.sign(offset) * (31 * side + 12 * far);
-      const scale = 1 - .18 * side - .1 * far;
-      slide.style.transform = 'translate3d(' + x + '%,0,' + z + 'px) rotateY(' + angle + 'deg) scale(' + scale + ')';
-      slide.style.opacity = String(opacity);
-      slide.style.visibility = opacity < .001 ? 'hidden' : 'visible';
-      slide.style.zIndex = String(200 - Math.round(distance * 80));
-    });
-  }
-
-  function stopMotion() {
-    tween?.kill();
-    tween = null;
-    cancelAnimationFrame(frame);
-    frame = 0;
-  }
-
-  function settle() {
-    tween = null;
-    frame = 0;
-    state.position = target = wrap(target);
+      let index = t < .55 ? -1 : 0;
+      let turn = null;
+      if (index >= 0) {
+        for (let i = 1; i < cards.length; i++) {
+          const start = first + i - .74;
+          const end = start + .48;
+          if (t < start) break;
+          if (t < end) {
+            const angle = 180 * ease(clamp((t - start) / (end - start)));
+            turn = { from: i - 1, to: i, angle };
+            index = angle < 90 ? i - 1 : i;
+            break;
+          }
+          index = i;
+        }
+      }
+      cards.forEach((card, i) => {
+        const visible = turn ? i === turn.from || i === turn.to : i === index;
+        card.style.visibility = visible ? 'visible' : 'hidden';
+        if (!visible) return;
+        card.style.opacity = '1';
+        if (i === 0 && t < first) {
+          const k = 1 - ease(clamp((t - .55) / (first - .55)));
+          card.style.opacity = ease(clamp((t - .55) / .12));
+          card.style.transform = 'translate(' + (origin.x * k) + 'px,' + (origin.y * k) + 'px) scale(' + (1 + (origin.sx - 1) * k) + ',' + (1 + (origin.sy - 1) * k) + ')';
+        } else {
+          const angle = !turn ? 0 : i === turn.from ? -turn.angle : 180 - turn.angle;
+          card.style.transform = 'rotateY(' + angle + 'deg)';
+        }
+      });
+      if (index !== active) {
+        const hadCardFocus = cards.some((card, i) => i !== index && card.contains(document.activeElement));
+        active = index;
+        journey.dataset.certificate = String(index);
+        cards.forEach((card, i) => { card.inert = i !== index; });
+        if (hadCardFocus) stage.focus({ preventScroll: true });
+      }
+    }
+    function queue() {
+      if (!gone && near && !frame) frame = requestAnimationFrame(() => { frame = 0; draw(); });
+    }
+    const observer = new IntersectionObserver(([entry]) => { near = entry.isIntersecting; queue(); }, { rootMargin: '350px 0px' });
+    observer.observe(journey);
+    const resize = new ResizeObserver(measure);
+    resize.observe(stage);
+    if (masthead) resize.observe(masthead);
+    window.addEventListener('scroll', queue, { passive: true });
+    measure();
     draw();
-    select(target);
+    return () => {
+      gone = true;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resize.disconnect();
+      window.removeEventListener('scroll', queue);
+      fallback.hidden = false;
+      if (journey.contains(document.activeElement)) fallback.querySelector('a')?.focus({ preventScroll: true });
+      journey.remove();
+    };
   }
-
-  function goTo(next) {
-    stopMotion();
-    target = next;
-    if (reduce.matches || Math.abs(target - state.position) < .001) return settle();
-    const duration = .56;
-    if (window.gsap) {
-      tween = window.gsap.to(state, { position: target, duration, ease: 'power3.out', onUpdate: draw, onComplete: settle });
-    } else {
-      const start = performance.now(), from = state.position;
-      const step = now => {
-        const elapsed = clamp((now - start) / (duration * 1000), 0, 1);
-        state.position = from + (target - from) * (1 - Math.pow(1 - elapsed, 3));
-        if (elapsed === 1) return settle();
-        draw();
-        frame = requestAnimationFrame(step);
-      };
-      frame = requestAnimationFrame(step);
-    }
+  function update() {
+    teardown?.();
+    teardown = media.matches && window.IntersectionObserver && window.ResizeObserver ? enable() : null;
   }
-
-  stage.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || pointer) return;
-    suppressClick = false;
-    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, lastTime: performance.now(), speed: 0, active: false };
-  });
-  stage.addEventListener('dragstart', event => event.preventDefault());
-  stage.addEventListener('click', event => {
-    if (event.detail === 0 || !suppressClick) return;
-    suppressClick = false;
-    event.preventDefault();
-    event.stopPropagation();
-  }, true);
-
-  window.addEventListener('pointermove', event => {
-    if (!pointer || event.pointerId !== pointer.id) return;
-    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
-    if (!pointer.active) {
-      if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) { pointer = null; return; }
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
-      stopMotion();
-      pointer.active = true;
-      pointer.from = state.position;
-      pointer.stepWidth = clamp(stage.clientWidth * .38, 96, 330);
-      stage.setPointerCapture?.(event.pointerId);
-      stage.classList.add('is-dragging');
-      suppressClick = true;
-    }
-    const now = performance.now();
-    const delta = now - pointer.lastTime;
-    if (delta > 0) pointer.speed = (event.clientX - pointer.lastX) / delta;
-    pointer.lastX = event.clientX;
-    pointer.lastTime = now;
-    if (!reduce.matches) {
-      state.position = pointer.from - clamp(dx / pointer.stepWidth, -1.35, 1.35);
-      draw();
-    }
-  });
-
-  function endDrag(event, cancelled) {
-    if (!pointer || event.pointerId !== pointer.id) return;
-    const gesture = pointer;
-    pointer = null;
-    if (!gesture.active) return;
-    stage.classList.remove('is-dragging');
-    if (stage.hasPointerCapture?.(event.pointerId)) stage.releasePointerCapture(event.pointerId);
-    const dx = gesture.lastX - gesture.x;
-    const velocity = performance.now() - gesture.lastTime < 95 ? clamp(gesture.speed, -1.45, 1.45) : 0;
-    const projected = -(dx + velocity * 82) / gesture.stepWidth;
-    const start = Math.round(gesture.from);
-    const shift = Math.abs(projected) >= .31 ? Math.sign(projected) : 0;
-    goTo(cancelled ? start : start + shift);
-  }
-
-  window.addEventListener('pointerup', event => endDrag(event, false));
-  window.addEventListener('pointercancel', event => endDrag(event, true));
-  stage.addEventListener('lostpointercapture', event => { if (event.target === stage) endDrag(event, true); });
-
-  arrows.forEach(button => button.addEventListener('click', () => goTo(target + Number(button.dataset.step))));
-  carousel.addEventListener('keydown', event => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-    event.preventDefault();
-    if (event.key === 'Home' || event.key === 'End') {
-      const index = event.key === 'Home' ? 0 : count - 1;
-      goTo(target + relative(index - target));
-    } else {
-      goTo(target + (event.key === 'ArrowLeft' ? -1 : 1));
-    }
-  });
-  reduce.addEventListener?.('change', () => { if (!pointer?.active) goTo(target); });
-
-  carousel.setAttribute('role', 'region');
-  carousel.setAttribute('aria-roledescription', 'carrusel');
-  carousel.classList.add('carousel-ready');
-  controls.hidden = false;
-  settle();
+  media.addEventListener('change', update);
+  update();
 })();

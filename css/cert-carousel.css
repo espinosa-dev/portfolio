@@ -1,24 +1,61 @@
-.cert-carousel.carousel-ready .cert-grid{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
-.cert-carousel.carousel-ready .cert-grid.is-dragging,
-.cert-carousel.carousel-ready .cert-grid.is-dragging a{cursor:grabbing}
-.cert-carousel.carousel-ready .cert-grid .certificate-image img{-webkit-user-drag:none}
-
-.cert-carousel.carousel-ready .cert-controls{
-  position:absolute;inset:0;z-index:2;display:flex;justify-content:space-between;align-items:center;
-  gap:0;margin:0;pointer-events:none
+.cert-carousel[hidden]{display:none}
+.cert-journey{
+  --cert-view:min(690px,calc(100svh - var(--cert-offset,70px) - 12px));
+  height:calc(var(--cert-view) * var(--cert-run,3.75));
+  margin-top:.5rem;
 }
-.cert-carousel.carousel-ready .cert-arrow{
-  inline-size:clamp(44px,6vw,52px);block-size:clamp(44px,6vw,52px);min-inline-size:44px;
-  display:grid;place-items:center;flex:none;border-radius:50%;font-size:0;pointer-events:auto;
-  box-shadow:0 3px 12px #20386c23
+.cert-stage{
+  position:sticky;top:var(--cert-offset,70px);height:var(--cert-view);
+  display:grid;place-items:center;overflow:clip;isolation:isolate;
 }
-.cert-carousel.carousel-ready .cert-arrow span{display:none}
-.cert-carousel.carousel-ready .cert-arrow::before{
-  content:"";width:.54rem;height:.54rem;border:solid currentColor;border-width:2px 2px 0 0;
-  transform:translateX(-1px) rotate(45deg)
+.cert-deck,.cert-gallery{grid-area:1/1;min-width:0}
+.cert-deck{
+  width:min(94%,64rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(.65rem,2vw,1.35rem);pointer-events:none;
 }
-.cert-carousel.carousel-ready .cert-arrow[data-step="-1"]::before{transform:translateX(1px) rotate(-135deg)}
-.cert-carousel.carousel-ready .cert-arrow:focus-visible{outline:2px solid #244bb4;outline-offset:3px}
-@media(max-width:520px){
-  .cert-carousel.carousel-ready .cert{width:calc(100% - 96px)}
+.cert-tile{
+  display:grid;place-items:center;aspect-ratio:1.55;border:1px solid #aebede;
+  border-radius:.6rem;padding:.45rem;background:#dce7fa;
+  box-shadow:0 12px 24px #192c4e14;opacity:0;
+}
+.cert-tile img{width:100%;height:100%;min-height:0;object-fit:contain}
+.cert-gallery{
+  display:grid;width:min(93%,60rem);perspective:1300px;
+  user-select:none;
+}
+.cert-sheet.cert{
+  grid-area:1/1;grid-template:1fr / minmax(0,1.2fr) minmax(0,1fr);
+  border:1px solid #b2c2e0;border-radius:.9rem;overflow:hidden;
+  background:#fbf8f0;box-shadow:0 15px 44px #172a461f;
+  backface-visibility:hidden;visibility:hidden;
+}
+.cert-sheet .certificate-image{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:.25rem;overflow:hidden;aspect-ratio:auto;background:linear-gradient(180deg,#c9d8f3,#e7eefb);
+  padding:clamp(.75rem,2.4vw,2rem);min-width:0;
+}
+.cert-sheet .certificate-image img{width:100%;height:clamp(9rem,37svh,19rem);object-fit:contain}
+.cert-sheet .certificate-image .cert-reflection{
+  margin-bottom:calc(.85rem - clamp(9rem,37svh,19rem));
+  transform:scaleY(-1);object-position:center bottom;opacity:.34;
+  mask-image:linear-gradient(to top,#000,transparent .85rem);pointer-events:none;
+}
+.cert-sheet.cert > div{align-self:center;min-width:0;padding:clamp(1rem,3.6vw,3rem)}
+.cert-sheet .meta{color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cert-sheet h3{margin:.65rem 0 1.2rem;font-size:clamp(1.25rem,3.1vw,3.05rem);line-height:1.03;overflow-wrap:anywhere}
+.cert-sheet .text-link{overflow-wrap:anywhere}
+.cert-sheet .certificate-image:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+@media(max-width:680px){
+  .cert-deck{width:min(88%,24rem);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cert-gallery{width:min(94%,25rem)}
+  .cert-sheet.cert{grid-template: auto 1fr / minmax(0,1fr)}
+  .cert-sheet .certificate-image img{height:clamp(8rem,29svh,14rem)}
+  .cert-sheet .certificate-image .cert-reflection{margin-bottom:calc(.68rem - clamp(8rem,29svh,14rem));mask-image:linear-gradient(to top,#000,transparent .68rem)}
+  .cert-sheet h3{margin:.35rem 0 .6rem;font-size:clamp(1.15rem,4.7vw,1.75rem)}
+  .cert-sheet.cert > div{padding:.75rem .9rem .9rem}
+  .cert-sheet .text-link{font-size:.79rem}
+}
+@media(max-width:680px) and (max-height:660px){
+  .cert-sheet .certificate-image img{height:clamp(6.5rem,22svh,9rem)}
+  .cert-sheet .certificate-image .cert-reflection{margin-bottom:calc(.68rem - clamp(6.5rem,22svh,9rem))}
 }

@@ -17,10 +17,10 @@ Después entra en `http://127.0.0.1:8000/`. No necesita instalación de paquetes
 | Ruta | Función |
 | --- | --- |
 | `index.html` | Portada y contenido de perfil |
-| `css/portfolio.css` | Estilos de la portada, diseño adaptable y carrusel |
+| `css/portfolio.css` | Estilos de la portada y diseño adaptable |
 | `js/portfolio.js` | GSAP/ScrollTrigger, frase rotativa, filtro de habilidades y terminal simulada |
 | `css/home-refresh.css` | Paleta de secciones, retrato y detalles de portada |
-| `js/cert-carousel.js` y `css/cert-carousel.css` | Interacción 3D del carrusel de Formación |
+| `js/cert-carousel.js` y `css/cert-carousel.css` | Recorrido 3D de certificaciones dentro de Formación |
 | `conoceme.html` | Perfil personal |
 | `js/radio.js` y `assets/radio/` | Lista secuencial de pistas y audio demo original |
 | `js/navidad.js` | Saludo navideño y nieve bajo demanda |
@@ -28,7 +28,7 @@ Después entra en `http://127.0.0.1:8000/`. No necesita instalación de paquetes
 | `assets/proyectos/` | Portadas y material de los proyectos |
 | `assests/` | Imágenes originales de certificados y otros recursos de la versión anterior |
 
-En la terminal del portfolio, `help` lista los comandos; `projects` muestra los identificadores, `open <id>` desplaza a una tarjeta y `ficha <id>` abre la página de ese proyecto. El carrusel funciona con botones, flechas del teclado y arrastre con ratón o dedo; permite seleccionar cualquier certificado sin reproducción automática.
+En la terminal del portfolio, `help` lista los comandos; `projects` muestra los identificadores, `open <id>` desplaza a una tarjeta y `ficha <id>` abre la página de ese proyecto. Las certificaciones se despliegan al hacer scroll: vista conjunta, ampliación de la primera tarjeta y giro 3D para pasar de una a otra. La secuencia responde únicamente al desplazamiento de la página. Con movimiento reducido, pantalla baja o sin JavaScript, las cuatro se muestran en una lista estática con sus enlaces originales.
 
 ## Radio
 
