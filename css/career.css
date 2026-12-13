@@ -1,0 +1,74 @@
+/* Two editorial treatments: a career timeline and an academic index. */
+.experience-band .experience-layout{
+  display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.3fr);
+  gap:clamp(2rem,7vw,7.5rem);align-items:start;
+}
+.experience-intro{position:sticky;top:7rem}
+.experience-band .experience-intro h2{margin-bottom:0}
+.experience-band .job-list{
+  --axis:#829bd3;--axis-fill:0;
+  position:relative;display:grid;gap:0;min-width:0;padding-left:clamp(1.05rem,3vw,2.4rem);
+}
+.experience-band .job-list::before,.experience-band .job-list::after{
+  content:"";position:absolute;inset:.6rem auto 1.6rem 0;width:1px;
+  background:#b9c9e8;pointer-events:none;
+}
+.experience-band .job-list::after{background:var(--axis);transform:scaleY(var(--axis-fill));transform-origin:top}
+.experience-band .job-list.is-drawn{--axis-fill:1}
+.experience-band .job-list.is-drawn::after{transition:transform 1.25s cubic-bezier(.2,.7,.2,1)}
+.experience-band .record.job{
+  position:relative;grid-template-columns:minmax(6.6rem,.7fr) minmax(0,1.55fr);
+  gap:clamp(.65rem,2.2vw,2rem);padding:clamp(1.05rem,2.4vw,2rem) 0;
+  border-top:1px solid #aebfe456;
+}
+.experience-band .record.job:first-child{border-top:0;padding-top:.12rem}
+.experience-band .record.job::before{
+  content:"";position:absolute;left:calc(-1 * clamp(1.05rem,3vw,2.4rem) - 4px);
+  top:calc(clamp(1.05rem,2.4vw,2rem) + .43rem);width:9px;height:9px;
+  border-radius:50%;border:1px solid #4866aa;background:#edf3ff;z-index:1;
+}
+.experience-band .record.job:first-child::before{top:.55rem;background:var(--accent);box-shadow:0 0 0 4px #244bb41c}
+.experience-band .record.job h3{line-height:1.04;font-size:clamp(1.2rem,2.5vw,2rem)}
+.experience-band .record-meta{color:#384967}
+.education .academic-intro{text-align:center;margin-bottom:clamp(1.7rem,4vw,3rem)}
+.education .academic-intro h2{margin:0 auto}
+.education .academic-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.3rem,3vw,2.4rem)}
+.education .academic-records{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,1.65vw,1.4rem);
+  counter-reset:academic;
+}
+.education .academic-records>h3{grid-column:1/-1;margin:0;color:#3e5178}
+.education .academic-records .record{
+  counter-increment:academic;display:flex;flex-direction:column;
+  border:1px solid #c9c0ae;border-radius:.72rem;
+  background:#fcf9f0;padding:clamp(1rem,2.2vw,1.85rem);min-width:0;
+}
+.education .academic-records .record::before{
+  content:"0" counter(academic);display:block;color:var(--accent);
+  font:.8rem var(--mono);letter-spacing:.13em;
+  border-top:1px solid #a9badc;padding-top:.5rem;margin-bottom:clamp(.9rem,2vw,1.6rem);width:2.6rem;
+}
+.education .academic-records .record h4{font-size:clamp(1.03rem,1.7vw,1.42rem);line-height:1.18}
+.education .academic-records .record .institution{margin-top:auto;padding-top:.9rem}
+.education .academic-grid .languages{
+  display:grid;grid-template-columns:minmax(7rem,.6fr) minmax(0,2fr);align-items:center;
+  gap:.65rem 1.1rem;background:#e4ecfc;border-radius:.62rem;border:1px solid #c4d2ec;
+  padding:clamp(.85rem,2vw,1.45rem);color:#22385d;
+}
+.education .academic-grid .languages h3{margin:0}
+.education .academic-grid .languages dl{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.education .academic-grid .languages dl div{display:grid;gap:.12rem;padding:0 .7rem;border-top:0;border-left:1px solid #acbde2}
+.education .academic-grid .languages dd{margin:0}
+@media(max-width:750px){
+  .experience-band .experience-layout{grid-template-columns:1fr}
+  .experience-intro{position:static}
+  .education .academic-records{grid-template-columns:1fr}
+  .education .academic-records .record .institution{margin-top:.1rem;padding-top:.3rem}
+}
+@media(max-width:520px){
+  .experience-band .record.job{grid-template-columns:1fr;gap:.27rem}
+  .education .academic-grid .languages{grid-template-columns:1fr}
+  .education .academic-grid .languages dl{grid-template-columns:1fr;gap:.45rem}
+  .education .academic-grid .languages dl div{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.experience-band .job-list.is-drawn::after{transition:none}}
