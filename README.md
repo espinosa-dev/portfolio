@@ -50,3 +50,7 @@ npx --yes esbuild@0.25.0 js/setup-scene.js --bundle --minify --format=iife --glo
 ```
 
 Three.js 0.170.0 se conserva localmente con su licencia MIT en `assets/vendor/three/`.
+
+## Árbol de Navidad web
+
+Desde Proyectos → Árbol de Navidad → Abrir el árbol web puedes encender las luces, elegir su color y activar la nieve. Los controles funcionan con teclado y la nieve queda estática si el dispositivo prefiere movimiento reducido. La escena vive fuera del portfolio: [GitHub Pages](https://espinosa-dev.github.io/ArbolNavidadWeb/) · [Repositorio](https://github.com/espinosa-dev/ArbolNavidadWeb).
