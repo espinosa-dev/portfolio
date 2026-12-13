@@ -1,0 +1,40 @@
+name: Publish portfolio to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Stage and verify the static site
+        run: |
+          site="$RUNNER_TEMP/portfolio-site"
+          mkdir -p "$site"
+          git archive HEAD index.html conoceme.html setup.html assets assests css fonts js proyectos | tar -xf - -C "$site"
+          test -s "$site/index.html"
+          test -s "$site/js/terminal.js"
+          test -s "$site/js/cert-carousel.js"
+          grep -q 'js/terminal.js' "$site/index.html"
+          touch "$site/.nojekyll"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/portfolio-site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
