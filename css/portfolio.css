@@ -66,7 +66,7 @@ button:hover,a:hover{text-decoration-color:var(--accent)}
 .art-llumor b{font:italic 600 clamp(2rem,7vw,6.6rem)/.93 Georgia,serif;letter-spacing:-.065em}
 .bio .bio-content{border-top:1px solid var(--line);padding-top:1.35rem;display:grid;grid-template-columns:2fr 1fr;gap:2rem}
 .bio-content p{margin:0;max-width:54ch;font-size:clamp(1.05rem,2vw,1.45rem)}
-.bio-content .stack{font-size:.83rem;color:#51473d;align-self:start}
+.bio-content .stack{font-size:.83rem;color:var(--accent);font-weight:750;align-self:start}
 .contact{background:#e3eaf7;border-top:1px solid var(--line)}
 .contact h2{margin-bottom:1.2rem}
 .contact p:not(.eyebrow){max-width:46ch}
@@ -119,16 +119,14 @@ button:hover,a:hover{text-decoration-color:var(--accent)}
 .projects{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1rem,2.4vw,2.3rem);border:0}
 .project{grid-column:span 6;display:block;padding:0;border-bottom:1px solid #6a7367;min-width:0}
 .project:first-child{grid-column:1/-1}
-/* Each screenshot stays within its own cell without cropping or stretching. */
-.project-figure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;position:relative;overflow:hidden;background:#d3d9e7;border:1px solid #858fa44d;aspect-ratio:16/9}
-.project-shot{overflow:hidden;min-width:0;min-height:0;background:#101827}
-.project-shot-main{grid-row:span 2}
-.project-figure-mobile{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);background:#d6c7d7}
-.project-figure-web{grid-template-rows:minmax(0,1fr);background:#e8d8d1}
-.project-figure-mobile .project-shot-main,.project-figure-web .project-shot-main{grid-row:auto}
-
+/* Intrinsic image ratios determine both column widths. Each cell fits its complete shot. */
+.project-figure{--shot-gap:clamp(2px,.55vw,6px);display:flex;align-items:flex-start;gap:var(--shot-gap);min-width:0}
+.project-shot,.project-shot-stack{display:block;min-width:0}
+.project-shot-main{flex:1 1 0}
+.project-shot-stack{flex:0 0 calc((100% - var(--shot-gap) * var(--gap-factor)) * var(--minor-share));display:grid;gap:var(--shot-gap)}
+.project-figure-mobile{width:min(100%,29rem);margin-inline:auto}
 .project-figure:focus-visible{outline:2px solid #58a5ff;outline-offset:3px}
-.project-figure img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.project-figure img{display:block;width:100%;height:auto;object-fit:contain}
 .project-copy{padding:1.04rem 0 1.3rem}
 .project .project-copy h3{font-size:clamp(1.35rem,2.65vw,2.4rem)}
 .project-copy .meta{margin:0}
@@ -153,8 +151,7 @@ button:hover,a:hover{text-decoration-color:var(--accent)}
 .cert-carousel{position:relative}
 @media(max-width:720px){
  .project,.project:first-child{grid-column:1/-1}
- .project:first-child .project-figure{aspect-ratio:16/9}
- .skill-groups,.academic-grid{grid-template-columns:1fr}
+  .skill-groups,.academic-grid{grid-template-columns:1fr}
 }
 @media(max-width:520px){
  .record.job{grid-template-columns:1fr;gap:.25rem}

@@ -66,6 +66,8 @@
   };
   const studyCards = [...studies.querySelectorAll('.record')];
   const languages = document.querySelector('#formacion .languages');
+  const marks = [...studies.querySelectorAll('.school-mark')];
+  marks.forEach(mark => mark.setAttribute('data-mark-pending',''));
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
@@ -76,6 +78,8 @@
             {duration:1250,delay:i*155,fill:'backwards',easing:'cubic-bezier(.23,.68,.26,1)'});
         });
       } else {
+        const mark = target.querySelector('.school-mark');
+        if (mark) { mark.removeAttribute('data-mark-pending'); mark.classList.add('is-drawing'); }
         const distance = innerWidth <= 750 ? 30 : 62;
         play(target,[{opacity:.16,transform:'translateX(-' + distance + 'px)'},{opacity:1,transform:'none'}],
           {duration:1150,delay:studyCards.indexOf(target)*145,fill:'backwards',easing:'cubic-bezier(.2,.68,.24,1)'});
@@ -87,6 +91,7 @@
   reduce.addEventListener('change', () => {
     if (!reduce.matches) return;
     observer.disconnect();
+    marks.forEach(mark => { mark.removeAttribute('data-mark-pending'); mark.classList.remove('is-drawing'); });
     for (const animation of animations) animation.cancel();
     animations.clear();
   });

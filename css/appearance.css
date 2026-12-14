@@ -21,7 +21,9 @@
   --accent:color-mix(in srgb,var(--cb-accent) var(--cb-level),var(--chromatic));
   --site-adapted:color-mix(in srgb,var(--cb-tint) var(--cb-level),var(--site-band,#e5edfe));
 }
-.header-tools{display:flex;align-items:center;justify-self:end;gap:.45rem}
+.header-tools{display:flex;align-items:center;justify-self:end;gap:.45rem;--header-control-size:44px}
+.header-tools .terminal-opener,.header-tools .site-theme-toggle{min-block-size:var(--header-control-size);block-size:var(--header-control-size);box-sizing:border-box;border-radius:.45rem}
+.header-tools .site-theme-toggle{inline-size:auto;aspect-ratio:1}
 .site-theme-toggle{
   display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0;
   background:transparent;color:var(--accent,var(--blue));border:1px solid var(--line);border-radius:.45rem;cursor:pointer;
@@ -70,10 +72,9 @@
 [data-site-theme=dark] .setup-selectors button:hover{color:var(--on-accent);background:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
 [data-site-theme=dark] .bio .bio-actions .setup-teaser{background:transparent;color:var(--accent)}
 [data-site-theme=dark] .button:not(.primary):hover{background:var(--site-selected);color:var(--ink)}
-[data-site-theme=dark] :is(.hero-figure img,.gallery img,.related img,.project-figure,.project-shot,.cert-sheet .certificate-image,.personal-photo img){background:var(--site-mat)}
+[data-site-theme=dark] :is(.hero-figure img,.gallery img,.related img,.cert-sheet .certificate-image,.personal-photo img){background:var(--site-mat)}
 [data-site-theme=dark] .neon-project-cover img{background:#0b1528}
 [data-site-theme=dark] .hero-valencia{filter:brightness(0) invert(81%) sepia(32%) saturate(1033%) hue-rotate(186deg)}
-[data-site-theme=dark] .school-mark img{mix-blend-mode:screen;filter:grayscale(1) invert(1) contrast(1.35);opacity:.85}
 [data-site-theme=dark] .language-track{background:var(--site-track)}
 [data-site-theme=dark] .job-link:hover{color:var(--on-accent)}
 [data-site-theme=dark] .project-body .section-nav a[aria-current=location]{box-shadow:inset 3px 0 var(--accent)}
