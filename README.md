@@ -34,6 +34,12 @@ Después entra en `http://127.0.0.1:8000/`. No necesita instalación de paquetes
 
 En la terminal del portfolio, `help` lista los comandos; `projects` muestra los identificadores, `open <id>` desplaza a una tarjeta y `ficha <id>` abre la página de ese proyecto. Las certificaciones se despliegan al hacer scroll: vista conjunta, ampliación de la primera tarjeta y giro 3D para pasar de una a otra. La secuencia responde únicamente al desplazamiento de la página. Con movimiento reducido, pantalla baja o sin JavaScript, las cuatro se muestran en una lista estática con sus enlaces originales.
 
+## Terminal y apariencia
+
+Abre la terminal desde la cabecera. `help` describe los comandos; `man ls` explica las opciones de listado. Ejecuta con Intro, completa con Tab y usa las flechas para volver al historial. `theme` lista las paletas de la terminal. También puedes probar `neofetch`, `bird` y `sl`.
+
+El botón de luna o sol cambia el tema de todas las páginas y lo recuerda en este navegador. `colorblind deuteranopia 80` aplica una paleta accesible al 80 %. También puedes elegir `protanopia`, `tritanopia` o `acromatopsia`; `colorblind off` restaura los colores. Es una adaptación visual, no una simulación ni un diagnóstico. Las fotos y las capturas se conservan sin filtros.
+
 ## Radio
 
 La radio arranca en silencio; el botón de sonido inicia la reproducción por petición del navegador. La siguiente pista entra automáticamente y no hay botón de salto. Para usar música propia o autorizada, coloca los archivos en `assets/radio/` y edita los títulos y rutas del arreglo `tracks` en `js/radio.js`. Las pistas incluidas están marcadas como demo.

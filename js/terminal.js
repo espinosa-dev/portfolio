@@ -12,18 +12,46 @@
     ...['inicio','proyectos','sobre-mi','experiencia','formacion','certificaciones','habilidades','contacto'].map(id=>[id,'#'+id]),
     ...projects.map(project=>[project.dataset.project,'#'+project.id])
   ]);
-  const names = ['help','man','neofetch','whoami','projects','tree','ls','cat','open','ficha','experiencia','formacion','certificados','habilidades','contact','valencia','theme','history','pwd','uname','clear','exit'];
+  const palettes = Object.freeze({arch:'Arch',ambar:'Ámbar',mint:'Menta',dracula:'Drácula',nord:'Nord',mono:'Fósforo blanco'});
+  const commands = {
+    help:['help','Lista los comandos y lo que hace cada uno.'],
+    man:['man <comando>','Consulta la ayuda de un comando.'],
+    neofetch:['neofetch','Muestra el perfil del portfolio al estilo Arch.'],
+    whoami:['whoami','Dice quién está detrás del portfolio.'],
+    projects:['projects','Lista los proyectos y sus identificadores.'],
+    tree:['tree','Dibuja el árbol de secciones.'],
+    ls:['ls [-a] [-l]','Lista archivos. -a incluye ocultos; -l muestra detalles. Se pueden combinar: ls -la.'],
+    cat:['cat <archivo>','Lee un archivo del directorio virtual.'],
+    open:['open <id>','Salta a una sección o tarjeta del portfolio.'],
+    ficha:['ficha <id>','Abre la ficha técnica de un proyecto.'],
+    experiencia:['experiencia','Entra en la trayectoria laboral.'],
+    formacion:['formacion','Entra en estudios e idiomas.'],
+    certificados:['certificados','Abre la galería de certificaciones y diplomas.'],
+    habilidades:['habilidades','Muestra las habilidades.'],
+    contact:['contact','Abre las opciones de contacto.'],
+    valencia:['valencia','Cuenta un dato personal y enlaza al perfil.'],
+    theme:['theme <paleta>','Cambia solo el aspecto de la terminal. theme sin argumentos lista las paletas.'],
+    colorblind:['colorblind <modo> <0–100>','Adapta los colores de toda la web. colorblind lista los modos; colorblind off los desactiva.'],
+    history:['history','Muestra los últimos comandos.'],
+    pwd:['pwd','Muestra la ruta del directorio virtual.'],
+    uname:['uname','Muestra el nombre del entorno.'],
+    clear:['clear','Limpia la pantalla.'],
+    exit:['exit','Cierra la terminal.'],
+    bird:['bird','Hace bailar a un pájaro en ASCII.'],
+    sl:['sl','Deja pasar una locomotora por la terminal.']
+  };
+  const names = Object.keys(commands);
   const files = new Map([
-    ['leeme.txt','Esto es una terminal simulada, no una consola del sistema. Empieza por neofetch o tree. Si te gusta curiosear, ls -a también funciona.'],
+    ['leeme.txt','Empieza por neofetch o tree. Si te gusta curiosear, prueba ls -a.'],
     ['.frecuencia','Señal encontrada entre el ruido. Prueba signal para sintonizarla. Pista extra: hay un regalo escondido; su nombre está en inglés.']
   ]);
-  const manuals = new Map([
-    ['open','open <id>   Salta a una sección o tarjeta. Ejemplo: open certificaciones.'],
-    ['ficha','ficha <id>   Abre la ficha técnica. Usa projects para ver los identificadores.'],
-    ['cat','cat <archivo>   Lee un archivo ficticio. Prueba ls -a para ver los ocultos.'],
-    ['theme','theme arch | theme ambar   Cambia la paleta de la terminal sin tocar el resto de la web.'],
-    ['neofetch','neofetch   Dibuja la ficha de este portfolio. No detecta datos del ordenador.']
-  ]);
+  const entries = [
+    {name:'.',dir:true,links:8}, {name:'..',dir:true,links:3},
+    ...[...files].map(([name,value])=>({name,size:new TextEncoder().encode(value).length})),
+    ...['contacto','experiencia','formacion','habilidades','proyectos','sobre-mi'].map(name=>({name,dir:true,links:name==='formacion'?3:2}))
+  ].sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
+  let animation = 0;
+  try { const saved = localStorage.getItem('portfolio.terminal.palette.v1'); if (Object.hasOwn(palettes,saved)) dialog.dataset.theme=saved; } catch {}
   const history = [];
   let cursor = 0, draft = '', signalTimer = 0, confettiLayer;
   const normalize = s => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
@@ -43,17 +71,54 @@
 
   function profile() {
     const panel = node('div','term-profile');
-    const art = node('pre','', ['      /\\','     /  \\','    / /\\ \\','   / /  \\ \\','  /_/    \\_\\'].join('\n'));
+    const slash = String.fromCharCode(92);
+    const art = node('pre','term-arch', ['             /'+slash,'            /  '+slash,'           /'+slash+'   '+slash,'          /      '+slash,'         /   ,,   '+slash,'        /   |  |  -'+slash,'       /_,-'+String.fromCharCode(39)+'    '+String.fromCharCode(39)+'-._'+slash].join('\n'));
     art.setAttribute('aria-hidden','true');
-    const copy = node('div');
-    copy.append(node('b','','Álvaro Espinosa Montesinos'));
-    for (const [label,value] of [['Perfil','Desarrollo web y software'],['Base','Valencia'],['Formación','Desarrollo de Aplicaciones Multiplataforma'],['Entorno','Arch inspirado · sesión simulada']]) {
-      const row = node('div');
-      row.append(node('span','terminal-dim',label+': '),document.createTextNode(value));
-      copy.append(row);
+    const copy = node('div','term-fetch-copy');
+    copy.append(node('b','','alvaro@espinosadev'),node('div','terminal-dim','──────────────────'));
+    for (const [label,value] of [['Perfil','Álvaro Espinosa Montesinos'],['Host','Portfolio · Valencia'],['Entorno','Arch inspirado / web'],['Formación','Desarrollo de Aplicaciones Multiplataforma'],['Stack','HTML · CSS · JS · Java'],['Proyectos',String(projects.length)],['Tema',palettes[dialog.dataset.theme] || palettes.arch]]) {
+      const row = node('div'); row.append(node('strong','term-fetch-label',label+': '),document.createTextNode(value)); copy.append(row);
     }
-    panel.append(art,copy);
-    show(panel);
+    const swatches = node('div','term-swatches'); swatches.setAttribute('aria-hidden','true');
+    for(let i=0;i<6;i++)swatches.append(node('i'));
+    copy.append(swatches);panel.append(art,copy);show(panel);
+  }
+  function help(key) {
+    const record = key && Object.hasOwn(commands,key) ? commands[key] : null;
+    if (key && !record) return line('No hay manual para ese comando. Escribe help.','terminal-dim');
+    const list = node('dl','term-help');
+    for (const [usage,desc] of (record ? [record] : Object.values(commands))) {
+      const row = node('div'); row.append(node('dt','',usage),node('dd','',desc)); list.append(row);
+    }
+    show(list);
+  }
+  function listFiles(args) {
+    if(args.some(arg=>!/^-[al]+$/.test(arg)))return line('Uso: ls [-a] [-l]. Ejemplo: ls -la.','terminal-dim');
+    const flags=args.join(''), all=flags.includes('a'), detailed=flags.includes('l');
+    const visible=entries.filter(item=>all||!item.name.startsWith('.'));
+    if(detailed){
+      const rows=visible.map(item=>[item.dir?'dr-xr-xr-x':'-r--r--r--',String(item.links||1).padStart(2),'alvaro users',String(item.dir?4096:item.size).padStart(4),'dic 14 12:00',item.name].join(' '));
+      block('total '+visible.reduce((sum,item)=>sum+(item.dir?4:Math.ceil(item.size/4096)*4),0)+'\n'+rows.join('\n'));
+      return;
+    }
+    const row=node('p','term-files');
+    for(const entry of visible)row.append(node('span',entry.dir?'highlight':'',entry.name));
+    show(row);
+  }
+  function animate(kind) {
+    clearInterval(animation);
+    const train=['     o  o  o','   ____      ______','  _|__|_|====|_[]_|',' /_o--o________o-o_'];
+    const bird=[['  \\   /',' ( • v • )',' /  \u266b  \\','    / \\'],['   /  \\',' ( • v • )',' <   ♫   >','    \\ /'],['   /   \\',' ( • v • )','  \\  ♫  /','    / \\']];
+    const isBird=kind==='bird';
+    const stage=node('pre','term-toy');stage.setAttribute('aria-hidden','true');
+    line(isBird?'Pájaro bailando.':'Locomotora en camino.','terminal-dim');show(stage);
+    let t=0;
+    const draw=()=>{
+      if(!dialog.open||!stage.isConnected){clearInterval(animation);return;}
+      if(isBird)stage.textContent=bird[t%bird.length].join('\n');
+      else{const span=36,pad=reduce.matches?0:span-t;stage.textContent=train.map(row=>(' '.repeat(span)+row+' '.repeat(span)).slice(span-pad,span-pad+span)).join('\n');}
+      if(++t>(isBird?20:52))clearInterval(animation);
+    };draw();if(!reduce.matches)animation=setInterval(draw,isBird?145:70);
   }
   function section(key, detail = false) {
     const selector = sections.get(key);
@@ -99,10 +164,8 @@
     const [cmd,...args] = normalize(raw).split(/\s+/);
     const key = args[0];
     switch(cmd) {
-      case 'ayuda': case 'help':
-        block('EXPLORAR\n  projects · tree · open <id> · ficha <id>\n  experiencia · formacion · certificados · habilidades · contact\n\nCONOCER\n  neofetch · whoami · valencia · cat leeme.txt\n\nTERMINAL\n  man <comando> · ls · history · theme arch | ambar\n  uname · pwd · clear · exit');
-        break;
-      case 'man': line(manuals.get(key) ?? 'Manual disponible: man open, man ficha, man cat, man theme, man neofetch.'); break;
+      case 'ayuda': case 'help': help(); break;
+      case 'man': help(key || 'help'); break;
       case 'neofetch': profile(); break;
       case 'whoami': case 'about': line('Álvaro Espinosa Montesinos · Desarrollo web y software · Valencia.'); break;
       case 'projects': case 'proyectos':
@@ -112,9 +175,7 @@
       case 'tree':
         block('~/portfolio\n├── sobre-mi\n├── proyectos\n'+projects.map((p,i)=>'│   '+(i===projects.length-1?'└── ':'├── ')+p.dataset.project).join('\n')+'\n├── experiencia\n├── formacion\n│   └── certificaciones\n├── habilidades\n└── contacto');
         break;
-      case 'ls':
-        line(args.includes('-a') ? 'leeme.txt  .frecuencia  proyectos/  formacion/' : 'leeme.txt  proyectos/  formacion/');
-        break;
+      case 'ls': listFiles(args); break;
       case 'cat': line(files.get(key) ?? 'No existe ese archivo en el portfolio. Prueba ls.'); break;
       case 'open': case 'abrir': section(key); break;
       case 'ficha': case 'case': section(key,true); break;
@@ -132,10 +193,22 @@
         break;
       }
       case 'theme':
-        if (!['arch','ambar'].includes(key)) { line('Paletas: theme arch / theme ambar'); break; }
-        dialog.dataset.theme = key;
-        line('Paleta '+(key==='ambar'?'ámbar':'Arch azul')+' activada.','highlight');
-        break;
+        if(!key||!Object.hasOwn(palettes,key)){line('Paletas: '+Object.keys(palettes).join(', ')+'. Ejemplo: theme nord.');break;}
+        dialog.dataset.theme=key;
+        try { localStorage.setItem('portfolio.terminal.palette.v1',key); } catch {}
+        line('Paleta '+palettes[key]+' activada.','highlight');break;
+      case 'colorblind': {
+        const app=window.PortfolioAppearance;
+        if(!app){line('No se pudo cargar el selector de apariencia.','terminal-dim');break;}
+        if(!key){const {mode,level}=app.colorblind;line('Modos: '+app.modes.join(', ')+'. Intensidad: 0–100.');line('Actual: '+mode+' '+level+'%. Ejemplo: colorblind deuteranopia 80.');break;}
+        const level=args.length===2&&/^\d{1,3}$/.test(args[1])?Number(args[1]):NaN;
+        const ok=(key==='off'&&args.length===1)?app.setColorblind('off'):Number.isFinite(level)&&app.modes.includes(key)&&app.setColorblind(key,level);
+        if(!ok){line('Uso: colorblind <modo> <0–100> o colorblind off.','terminal-dim');break;}
+        const state=app.colorblind;
+        line(state.level?'Paleta '+state.mode+' al '+state.level+'% en todo el portfolio.':'Paleta habitual restaurada.','highlight');break;
+      }
+      case 'bird': case 'pajaro': animate('bird'); break;
+      case 'sl': case 'tren': animate('train'); break;
       case 'history': block(history.slice(-12).map((text,i,list)=>String(history.length-list.length+i+1).padStart(2,' ')+'  '+text).join('\n')); break;
       case 'signal':
         stopSignal();
@@ -172,33 +245,29 @@
   opener.addEventListener('click',()=>{
     dialog.showModal();
     if (!output.childElementCount) {
-      line('Sesión iniciada · espinosadev_','highlight');
-      line('Explora el portfolio desde aquí. Escribe un comando o pulsa una sugerencia.');
+      line('Arch · espinosadev_','highlight');
+      line('Escribe help para ver los comandos.','terminal-dim');
     }
     field.focus();
   });
   dialog.querySelector('.terminal-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{stopSignal();confettiLayer?.remove();});
+  dialog.addEventListener('close',()=>{stopSignal();clearInterval(animation);confettiLayer?.remove();});
   dialog.addEventListener('click',event=>{
     if(event.target!==dialog)return;
     const r=dialog.getBoundingClientRect();
     if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
   });
-  dialog.querySelectorAll('[data-terminal-command]').forEach(button=>button.addEventListener('click',()=>{
-    submit(button.dataset.terminalCommand);
-    if(dialog.open)field.focus();
-  }));
   form.addEventListener('submit',event=>{event.preventDefault();submit(field.value);});
   field.addEventListener('keydown',event=>{
     if(event.key==='Tab'&&!event.shiftKey&&field.value.trim()){
       const raw=normalize(field.value);
       const split=raw.indexOf(' ');
       const head=split<0?'':raw.slice(0,split), prefix=split<0?raw:raw.slice(split+1);
-      const pool=head==='open'?[...sections.keys()]:head==='ficha'?projects.map(p=>p.dataset.project):head==='cat'?[...files.keys()]:head==='theme'?['arch','ambar']:!head?names:[];
+      const pool=head==='open'?[...sections.keys()]:head==='ficha'?projects.map(p=>p.dataset.project):head==='cat'?[...files.keys()]:head==='theme'?Object.keys(palettes):head==='colorblind'?[...(window.PortfolioAppearance?.modes || []),'off']:!head?names:[];
       const matches=pool.filter(x=>x.startsWith(prefix));
-      if(matches.length===1&&(matches[0]!==prefix||(!head&&['open','ficha','cat','theme'].includes(prefix)))){
+      if(matches.length===1&&(matches[0]!==prefix||(!head&&['open','ficha','cat','theme','colorblind'].includes(prefix)))){
         event.preventDefault();
-        field.value=(head?head+' ':'')+matches[0]+(!head&&['open','ficha','cat','theme'].includes(matches[0])?' ':'');
+        field.value=(head?head+' ':'')+matches[0]+(!head&&['open','ficha','cat','theme','colorblind'].includes(matches[0])?' ':'');
       }else if(matches.length>1){
         event.preventDefault();
         let shared=matches[0];
@@ -208,6 +277,7 @@
       }
       return;
     }
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='l'){event.preventDefault();output.replaceChildren();return;}
     if(!['ArrowUp','ArrowDown'].includes(event.key))return;
     event.preventDefault();
     if(event.key==='ArrowUp'){
