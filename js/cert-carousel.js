@@ -59,7 +59,9 @@
     fallback.hidden = true;
 
     const first = .84;
-    const total = certificates.length + .16;
+    // Extra scroll after the complete deck appears, before its first fade.
+    const overviewHold = .72;
+    const total = certificates.length + .16 + overviewHold;
     journey.style.setProperty('--cert-run', 1 + total * .86);
     const masthead = document.querySelector('.masthead');
     let active = -2, frame = 0, near = true, gone = false, offset = 0, origin;
@@ -82,9 +84,10 @@
     }
     function draw() {
       const distance = offset - journey.getBoundingClientRect().top;
-      const t = clamp(distance / available()) * total;
+      const elapsed = clamp(distance / available()) * total;
+      const t = elapsed - overviewHold;
       tiles.forEach((tile, i) => {
-        const p = out(clamp((t + .13 * clamp(1 + distance / 300) - i * .048) / .37));
+        const p = out(clamp((elapsed + .13 * clamp(1 + distance / 300) - i * .048) / .37));
         const startX = (i < tiles.length / 2 ? -1 : 1) * (i % 3 === 0 ? 116 : 74);
         const startY = i % 2 ? 52 : -46;
         tile.style.transform = 'translate(' + ((1 - p) * startX) + 'vw,' + ((1 - p) * startY) + 'px) rotate(' + ((1 - p) * (i % 2 ? 11 : -11)) + 'deg)';
