@@ -26,7 +26,7 @@ jobs:
         run: |
           site="$RUNNER_TEMP/portfolio-site"
           mkdir -p "$site"
-          git archive HEAD index.html conoceme.html setup.html assets assests css fonts js proyectos | tar -xf - -C "$site"
+          git archive HEAD index.html conoceme.html setup.html assets css fonts js proyectos | tar -xf - -C "$site"
           test -s "$site/index.html"
           test -s "$site/js/terminal.js"
           test -s "$site/js/cert-carousel.js"

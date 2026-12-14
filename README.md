@@ -25,8 +25,12 @@ Después entra en `http://127.0.0.1:8000/`. No necesita instalación de paquetes
 | `js/radio.js` y `assets/radio/` | Lista secuencial de pistas y audio demo original |
 | `js/navidad.js` | Saludo navideño y nieve bajo demanda |
 | `proyectos/` | Fichas individuales de los proyectos |
-| `assets/proyectos/` | Portadas y material de los proyectos |
-| `assests/` | Imágenes originales de certificados y otros recursos de la versión anterior |
+| `assets/proyectos/` | Portadas y capturas agrupadas en una carpeta por proyecto |
+| `assets/certificaciones/` | Imágenes originales de certificados |
+| `assets/formacion/` | Logos de los centros educativos |
+| `assets/documentos/` | Currículum y documentos |
+| `assets/identidad/` | Favicon y silueta de Valencia |
+| `assets/perfil/` | Retrato del portfolio |
 
 En la terminal del portfolio, `help` lista los comandos; `projects` muestra los identificadores, `open <id>` desplaza a una tarjeta y `ficha <id>` abre la página de ese proyecto. Las certificaciones se despliegan al hacer scroll: vista conjunta, ampliación de la primera tarjeta y giro 3D para pasar de una a otra. La secuencia responde únicamente al desplazamiento de la página. Con movimiento reducido, pantalla baja o sin JavaScript, las cuatro se muestran en una lista estática con sus enlaces originales.
 

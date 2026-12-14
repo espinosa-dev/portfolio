@@ -87,3 +87,29 @@
   .education .academic-grid .languages dl{grid-template-columns:1fr;gap:.45rem}
 }
 @media(prefers-reduced-motion:reduce){.experience-band .record.job{transition:none}}
+
+/* Original school marks, tinted to match the linework on the cover. */
+.education .academic-records .record--school{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(2.85rem,5vw,4.35rem);
+  grid-template-rows:auto 1fr;column-gap:clamp(.65rem,1.3vw,1.15rem);
+}
+.record--school::before{grid-column:1;grid-row:1}
+.school-copy{grid-column:1;grid-row:2;display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.school-mark{
+  grid-column:2;grid-row:1/-1;align-self:center;display:grid;place-items:center;
+  min-width:0;aspect-ratio:1;position:relative;isolation:isolate;
+}
+.school-mark::before,.school-mark::after{
+  content:"";position:absolute;width:.48rem;height:.48rem;border:solid #a9badc;pointer-events:none;
+}
+.school-mark::before{inset:0 auto auto 0;border-width:1px 0 0 1px}
+.school-mark::after{inset:auto 0 0 auto;border-width:0 1px 1px 0}
+.school-mark img{
+  display:block;width:calc(100% - .55rem);height:calc(100% - .55rem);object-fit:contain;
+  filter:grayscale(1) contrast(1.13) sepia(1) hue-rotate(174deg) saturate(2);
+  mix-blend-mode:multiply;opacity:.85;
+}
+@media(max-width:950px){
+  .education .academic-records{grid-template-columns:1fr}
+  .education .academic-records .record--school{grid-template-columns:minmax(0,1fr) 2.85rem;column-gap:.6rem}
+}
