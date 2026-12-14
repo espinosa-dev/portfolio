@@ -18,7 +18,11 @@
 .portfolio-radio strong{letter-spacing:.08em;font-size:.69rem;color:#c3d6f7;display:flex;align-items:center;gap:.4rem}
 .portfolio-radio strong::before{content:'';width:.46rem;height:.46rem;border-radius:50%;background:#8aa1c5}
 .portfolio-radio[data-on=true] strong::before{background:#8af4c9}
-.portfolio-radio [data-radio-status]{margin:.26rem 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:17ch}
+.portfolio-radio .radio-copy{min-width:0}
+.portfolio-radio .radio-now{display:grid;gap:.12rem;margin-top:.24rem}
+.portfolio-radio .radio-now p{margin:0;overflow-wrap:anywhere}
+.portfolio-radio [data-radio-title]{font-size:.84rem;font-weight:700;color:#f2f6fb}
+.portfolio-radio [data-radio-status],.portfolio-radio [data-radio-artist]{font-size:.71rem;color:#c3d6f7}
 .portfolio-radio button{display:grid;place-items:center;min-height:2.7rem;width:2.7rem;color:#fff;border:1px solid #c2dfff6e;border-radius:.65rem;background:#abcfff24;cursor:pointer}
 .portfolio-radio button:hover{background:#abcfff45}
 .portfolio-radio button:focus-visible{outline:2px solid #fff;outline-offset:2px}

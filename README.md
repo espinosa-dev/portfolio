@@ -42,7 +42,7 @@ El botón de luna o sol cambia el tema de todas las páginas y lo recuerda en es
 
 ## Radio
 
-La radio arranca en silencio; el botón de sonido inicia la reproducción por petición del navegador. La siguiente pista entra automáticamente y no hay botón de salto. Para usar música propia o autorizada, coloca los archivos en `assets/radio/` y edita los títulos y rutas del arreglo `tracks` en `js/radio.js`. Las pistas incluidas están marcadas como demo.
+La radio arranca en silencio; el botón de sonido inicia la reproducción por petición del navegador. La siguiente pista entra automáticamente y no hay botón de salto. Para usar música propia o autorizada, coloca los archivos en `assets/radio/` y edita el título, artista y ruta (`title`, `artist`, `file`) de cada pista en el arreglo `tracks` en `js/radio.js`. La radio muestra el título y el artista de la pista actual y los actualiza al pasar a la siguiente. Las pistas incluidas están marcadas como demo.
 
 ## Contacto
 
