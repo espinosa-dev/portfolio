@@ -34,7 +34,7 @@ h1{font-size:clamp(2.9rem,6.1vw,6.1rem);line-height:.96;letter-spacing:-.08em;te
 .primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .primary:hover{background:#1b398c;color:#fff}
 .project-note{margin-top:.65rem;color:var(--muted);font-size:.84rem}
-.hero-figure img,.related img{aspect-ratio:8/5;object-fit:cover}
+.hero-figure img,.related img{aspect-ratio:8/5;object-fit:contain;background:#e8e4dc}
 figcaption{display:flex;justify-content:space-between;gap:10px;padding:.65rem 0;color:var(--muted);font-size:.8rem}
 .hero-figure figcaption span{font-family:var(--mono);text-align:right}
 .section-nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;border-block:1px solid var(--line);padding:.85rem 0;margin-top:1.1rem}
@@ -50,7 +50,7 @@ h2{font-size:clamp(1.72rem,3.8vw,3.42rem);line-height:1.03;letter-spacing:-.055e
 .chapter-copy code{font: .84rem/1.6 var(--mono)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem}
 .gallery figure{min-width:0}
-.gallery img{width:100%;aspect-ratio:8/5;object-fit:cover;background:#e8e4dc;border:1px solid var(--line)}
+.gallery img{width:100%;aspect-ratio:8/5;object-fit:contain;background:#e8e4dc;border:1px solid var(--line)}
 .phones{grid-template-columns:repeat(3,minmax(0,1fr))}
 .phones img{aspect-ratio:9/16;object-position:center top;background:#ebe0d2}
 .gallery figcaption{line-height:1.45}
