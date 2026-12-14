@@ -127,6 +127,20 @@ button:hover,a:hover{text-decoration-color:var(--accent)}
 .project-figure-mobile{width:min(100%,29rem);margin-inline:auto}
 .project-figure:focus-visible{outline:2px solid #58a5ff;outline-offset:3px}
 .project-figure img{display:block;width:100%;height:auto;object-fit:contain}
+/* Scale the whole secondary collage to one height, keeping each original ratio. */
+@supports (width:1cqw){
+  .project:not(:first-child){container-type:inline-size}
+  .project:not(:first-child) .project-figure{
+    --secondary-shot-height:calc((100cqw - 2 * var(--shot-gap)) / 2.64);
+    --stack-gap:var(--shot-gap);
+    --stack-space:calc(var(--secondary-shot-height) - var(--stack-gap));
+    display:flex;width:max-content;max-width:100%;height:var(--secondary-shot-height);margin-inline:auto;
+  }
+  .project:not(:first-child) :is(.project-shot-main,.project-shot-stack){flex:0 0 auto}
+  .project:not(:first-child) .project-figure img{width:auto;height:var(--secondary-shot-height)}
+  .project:not(:first-child) .project-shot-stack .project-shot:first-child img{height:calc(var(--stack-space) * var(--upper-share))}
+  .project:not(:first-child) .project-shot-stack .project-shot:nth-child(2) img{height:calc(var(--stack-space) * (1 - var(--upper-share)))}
+}
 .project-copy{padding:1.04rem 0 1.3rem}
 .project .project-copy h3{font-size:clamp(1.35rem,2.65vw,2.4rem)}
 .project-copy .meta{margin:0}
