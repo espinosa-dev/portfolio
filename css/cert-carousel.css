@@ -18,7 +18,7 @@
 .cert-deck,.cert-gallery{grid-area:1/1;min-width:0}
 .cert-deck{
   align-self:start;margin-top:clamp(.25rem,1.8svh,1.05rem);
-  width:min(94%,64rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  width:min(94%,64rem);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
   gap:clamp(.65rem,2vw,1.35rem);pointer-events:none;
 }
 .cert-tile{
@@ -54,7 +54,7 @@
 .cert-sheet .text-link{overflow-wrap:anywhere}
 .cert-sheet .certificate-image:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 @media(max-width:680px){
-  .cert-deck{width:min(88%,24rem);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cert-deck{width:min(93%,27rem);grid-template-columns:repeat(3,minmax(0,1fr))}
   .cert-gallery{width:min(94%,25rem)}
   .cert-sheet.cert{grid-template: auto 1fr / minmax(0,1fr)}
   .cert-sheet .certificate-image img{height:clamp(8rem,29svh,14rem)}
