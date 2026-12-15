@@ -1,6 +1,89 @@
 /* Radio del portfolio. Sustituye las maquetas por archivos propios o autorizados.
    Las rutas son relativas a la raíz del portfolio. No hay controles de salto. */
 (async () => {
+  /* Radio oficial: inicia YouTube solo al abrir el panel. Las maquetas quedan como opción local de pruebas. */
+  function abrirRadioOficial() {
+    const temas = [
+      { titulo: "Back in Black", artista: "AC/DC", id: "pAgnJDJN4VA" },
+      { titulo: "Thunderstruck", artista: "AC/DC", id: "v2AC41dglnM" },
+      { titulo: "Sirius", artista: "The Alan Parsons Project", id: "OkC_oi0ksuw" },
+      { titulo: "Killcam", artista: "HEALER", id: "D5k9KtQpuz8", permiteInsertar: true }
+    ];
+    const estilo = document.createElement("style");
+    estilo.textContent = [
+      ".portfolio-radio[data-preview=official]{grid-template-columns:1fr auto;max-width:min(23rem,calc(100vw - 1.8rem))}",
+      ".portfolio-radio[data-preview=official] button{width:auto;padding:0 .72rem;font:inherit;white-space:nowrap}",
+      ".radio-oficial{font-family:system-ui,sans-serif;width:min(34rem,calc(100vw - 1.5rem));max-width:none;box-sizing:border-box;max-height:calc(100dvh - 1.5rem);padding:clamp(.8rem,4vw,1.4rem);color:#eff6ff;background:#152947;border:1px solid #8fbfff;border-radius:1.15rem;box-shadow:0 24px 80px #06152870;overflow:auto}",
+      ".radio-oficial::backdrop{background:#071225a8;backdrop-filter:blur(8px)}",
+      ".radio-oficial .ro-head{display:flex;align-items:start;justify-content:space-between;gap:1rem;margin-bottom:.75rem}",
+      ".radio-oficial h2,.radio-oficial p{margin:0}.radio-oficial h2{color:#fff;font-size:1.45rem}.radio-oficial .ro-meta{font-size:.86rem;color:#c4d6ef}",
+      ".radio-oficial .ro-frame{margin:.75rem 0}.radio-oficial iframe{display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16/9;border:0;border-radius:.65rem;background:#0b1528}",
+      ".radio-oficial button{cursor:pointer;background:#21446b;color:#f3f8ff;border:1px solid #8fbfff;border-radius:.52rem;font:inherit;padding:.45rem .68rem}",
+      ".radio-oficial .ro-list{list-style:none;padding:0;margin:.7rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36rem}",
+      ".radio-oficial .ro-list button{text-align:left;width:100%;height:100%;line-height:1.2}.radio-oficial .ro-list button[aria-pressed=true]{background:#e2efff;color:#122645}",
+      ".radio-oficial .ro-list span{display:block;font-size:.73rem;line-height:1.35;margin-top:.18rem}",
+      ".radio-oficial a{color:#d8eaff}.radio-oficial :focus-visible,.portfolio-radio[data-preview=official] :focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    ].join("\n");
+    document.head.append(estilo);
+    const dock = document.createElement("aside");
+    dock.className = "portfolio-radio";
+    dock.dataset.preview = "official";
+    dock.setAttribute("aria-label", "Radio del portfolio");
+    dock.innerHTML = '<div class="radio-copy"><strong>RADIO / FAVORITAS</strong><div class="radio-now"><p>Cuatro canciones</p></div></div><button type="button" aria-haspopup="dialog" aria-controls="radio-oficial">Escuchar</button>';
+    const dialogo = document.createElement("dialog");
+    dialogo.id = "radio-oficial";
+    dialogo.className = "radio-oficial";
+    dialogo.setAttribute("aria-labelledby", "radio-oficial-titulo");
+    dialogo.innerHTML = '<div class="ro-head"><div><p class="ro-meta">RADIO / YOUTUBE</p><h2 id="radio-oficial-titulo">Mis favoritas</h2></div><button type="button" data-cerrar aria-label="Cerrar radio">Cerrar</button></div><p class="ro-meta" data-hint aria-live="polite">Elige una canción.</p><div class="ro-frame" data-frame></div><ul class="ro-list" aria-label="Canciones"></ul><a data-enlace target="_blank" rel="noopener noreferrer">Abrir en YouTube ↗</a>';
+    document.body.append(dock, dialogo);
+    const abrir = dock.querySelector("button");
+    const lista = dialogo.querySelector("ul");
+    const marco = dialogo.querySelector("[data-frame]");
+    const enlace = dialogo.querySelector("[data-enlace]"); const aviso = dialogo.querySelector("[data-hint]");
+    let actual = temas.findIndex(tema => tema.permiteInsertar);
+    const botones = temas.map((tema, i) => {
+      const item = document.createElement("li");
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = tema.titulo;
+      const artista = document.createElement("span");
+      artista.textContent = tema.artista;
+      boton.append(artista);
+      boton.addEventListener("click", () => { if (actual !== i) mostrar(i); });
+      item.append(boton);
+      lista.append(item);
+      return boton;
+    });
+    function mostrar(i) {
+      actual = i;
+      const tema = temas[i];
+      botones.forEach((boton, n) => boton.setAttribute("aria-pressed", String(n === i)));
+      enlace.href = "https://www.youtube.com/watch?v=" + tema.id;
+      enlace.setAttribute("aria-label", "Abrir " + tema.titulo + " de " + tema.artista + " en YouTube");
+      marco.replaceChildren();
+      marco.hidden = !tema.permiteInsertar;
+      if (!tema.permiteInsertar) {
+        aviso.textContent = tema.titulo + " · " + tema.artista + ". Escúchala en el canal oficial de YouTube.";
+        return;
+      }
+      aviso.textContent = "Pulsa reproducir en el vídeo para escuchar " + tema.titulo + ".";
+      const video = document.createElement("iframe");
+      video.title = tema.titulo + " — " + tema.artista + " · YouTube";
+      video.referrerPolicy = "strict-origin-when-cross-origin";
+      video.allow = "encrypted-media; picture-in-picture; web-share";
+      video.allowFullscreen = true;
+      video.src = "https://www.youtube-nocookie.com/embed/" + tema.id + "?autoplay=0&playsinline=1";
+      marco.replaceChildren(video);
+    }
+    abrir.addEventListener("click", () => { dialogo.showModal(); mostrar(actual); });
+    dialogo.querySelector("[data-cerrar]").addEventListener("click", () => dialogo.close());
+    dialogo.addEventListener("close", () => { marco.replaceChildren(); abrir.focus(); });
+  }
+
+  if (!(["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) && new URLSearchParams(location.search).get("radio") === "demo")) {
+    abrirRadioOficial();
+    return;
+  }
   const script = document.currentScript;
   const root = new URL("../", script.src);
   const station = {
