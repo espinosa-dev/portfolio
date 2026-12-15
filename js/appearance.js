@@ -3,18 +3,18 @@
   const root = document.documentElement;
   const key = 'portfolio.appearance.v1';
   const modes = Object.freeze(['protanopia', 'deuteranopia', 'tritanopia', 'acromatopsia']);
-  const system = matchMedia('(prefers-color-scheme: dark)');
+  const themeKey = 'portfolio.theme.session.v1';
+  let selectedTheme = 'light';
+  try { if (sessionStorage.getItem(themeKey) === 'dark') selectedTheme = 'dark'; } catch {}
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
   const state = {
-    theme: ['light','dark'].includes(saved.theme) ? saved.theme : null,
     mode: modes.includes(saved.mode) ? saved.mode : 'off',
     level: Number.isInteger(saved.level) && saved.level > 0 && saved.level <= 100 ? saved.level : 0
   };
   let button, paths;
-  const theme = () => state.theme || (system.matches ? 'dark' : 'light');
   function apply() {
-    const dark = theme() === 'dark';
+    const dark = selectedTheme === 'dark';
     root.dataset.siteTheme = dark ? 'dark' : 'light';
     root.dataset.colorblind = state.level ? state.mode : 'off';
     root.style.setProperty('--cb-level', state.level + '%');
@@ -28,12 +28,10 @@
   }
   function persist() { try { localStorage.setItem(key,JSON.stringify(state)); } catch {} }
   apply();
-  system.addEventListener('change', () => { if (!state.theme) apply(); });
   window.addEventListener('storage', event => {
     if (event.key !== key) return;
     try {
       const next = JSON.parse(event.newValue || '{}') || {};
-      state.theme = ['light','dark'].includes(next.theme) ? next.theme : null;
       state.mode = modes.includes(next.mode) ? next.mode : 'off';
       state.level = Number.isInteger(next.level) && next.level >= 0 && next.level <= 100 ? next.level : 0;
       apply();
@@ -69,7 +67,11 @@
       button.append(svg);
       return svg;
     });
-    button.addEventListener('click',()=> { state.theme = theme() === 'dark' ? 'light' : 'dark'; persist(); apply(); });
+    button.addEventListener('click', () => {
+      selectedTheme = selectedTheme === 'dark' ? 'light' : 'dark';
+      try { sessionStorage.setItem(themeKey, selectedTheme); } catch {}
+      apply();
+    });
     host.append(button);
     apply();
   });
